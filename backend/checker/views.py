@@ -6,6 +6,7 @@ from .serializers import (CheckTaskListSerializer, CheckTaskDetailSerializer,
                           CheckCreateSerializer)
 from .parsers import detect_device_type, parse_config, PARSER_MAP
 from .engine.engine import run_check
+from .reporter.reporter import generate_markdown
 
 
 class CheckTaskViewSet(viewsets.ReadOnlyModelViewSet):
@@ -104,6 +105,12 @@ class CheckTaskViewSet(viewsets.ReadOnlyModelViewSet):
             code: label
             for code, label in CheckTask.STANDARD_CHOICES
         })
+
+    @action(detail=True, methods=['get'])
+    def report(self, request, pk=None):
+        task = self.get_object()
+        md = generate_markdown(task)
+        return Response({'report': md, 'filename': f'check_report_{task.id}.md'})
 
     @action(detail=False, methods=['post'])
     def detect(self, request):
