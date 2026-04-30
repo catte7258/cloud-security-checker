@@ -22,4 +22,7 @@ def load_rules(standard: str, device_type: str) -> List[Dict]:
 
 
 def load_rules_for_device(standard: str, device_type: str) -> List[Dict]:
-    return load_rules(standard, device_type)
+    """Load rules that apply to a device type, including 'all' catch-all dirs."""
+    rules = load_rules(standard, device_type)
+    rules += load_rules(standard, '全设备')
+    return rules

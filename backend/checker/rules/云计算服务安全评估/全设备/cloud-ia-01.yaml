@@ -1,0 +1,25 @@
+id: CLOUD-IA-01
+standard:
+  - 云计算服务安全评估
+category: 入侵防范
+device_type: all
+severity: high
+description: 应部署恶意代码防范措施，防止病毒、木马等恶意软件传播
+
+condition:
+  all:
+    - path: intrusion_prevention.antimalware.enabled
+      op: eq
+      value: true
+    - path: intrusion_prevention.antimalware.signature_updated
+      op: eq
+      value: true
+    - path: intrusion_prevention.antimalware.realtime_scanning
+      op: eq
+      value: true
+
+remediation: |
+  1. 在云平台各节点部署恶意代码防护软件，启用实时防护功能
+  2. 确保恶意代码库定期自动更新，更新周期不超过24小时
+  3. 配置定期全盘扫描策略，对检测到的恶意代码及时处置
+  4. 建立恶意代码告警和应急响应机制

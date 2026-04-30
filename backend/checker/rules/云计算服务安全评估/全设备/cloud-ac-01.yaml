@@ -1,0 +1,25 @@
+id: CLOUD-AC-01
+standard:
+  - 云计算服务安全评估
+category: 访问控制
+device_type: all
+severity: high
+description: 应启用账号权限管理，确保账号权限最小化
+
+condition:
+  all:
+    - path: access_control.account_management.enabled
+      op: eq
+      value: true
+    - path: access_control.least_privilege.enforced
+      op: eq
+      value: true
+    - path: access_control.shared_accounts.disabled
+      op: eq
+      value: true
+
+remediation: |
+  1. 建立统一的账号权限管理体系，确保账号创建、变更、撤销有审批流程
+  2. 实施最小权限原则，定期审计账号权限，移除多余权限
+  3. 禁用共享账号和默认口令，确保账号与人员一一对应
+  4. 定期清理闲置账号和僵尸账号
