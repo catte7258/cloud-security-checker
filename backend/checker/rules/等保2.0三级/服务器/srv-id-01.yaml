@@ -1,0 +1,21 @@
+id: SRV-ID-01
+standard:
+  - 等保2.0三级
+category: 身份鉴别
+device_type: server
+severity: high
+description: 应确保服务器密码长度不低于8位且包含大写字母、小写字母、数字和特殊字符中的至少三种
+
+condition:
+  all:
+    - path: password.min_length
+      op: gte
+      value: 8
+    - path: password.complexity
+      op: regex
+      value: '(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}'
+
+remediation: |
+  1. Linux: 编辑 /etc/pam.d/common-password，设置 minlen=8，并配置密码复杂度策略
+  2. Windows: 本地安全策略 → 账户策略 → 密码策略 → 密码必须符合复杂性要求 → 启用；密码长度最小值设为 8
+  3. 确保口令至少包含大写字母、小写字母、数字和特殊字符中的三类字符

@@ -1,0 +1,22 @@
+id: LA-IA-02
+standard:
+  - 等保2.0三级
+category: 入侵防范
+device_type: log_audit
+severity: mid
+description: 应配置告警规则，对安全事件进行实时告警和多级通知
+
+condition:
+  all:
+    - path: alert.rules_configured
+      op: eq
+      value: true
+    - path: alert.realtime_notification
+      op: eq
+      value: true
+
+remediation: |
+  1. 日志审计系统 → 告警管理 → 告警规则
+  2. 配置安全事件告警规则（如暴力破解、恶意软件、异常外联）
+  3. 设置多级告警通知（邮件、短信、企业微信等）
+  4. 配置告警升级机制，超时未处理自动升级通知上级

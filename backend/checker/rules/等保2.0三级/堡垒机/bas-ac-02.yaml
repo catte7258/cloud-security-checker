@@ -1,0 +1,23 @@
+id: BAS-AC-02
+standard:
+  - 等保2.0三级
+category: 访问控制
+device_type: bastion
+severity: high
+description: 应设置命令权限控制策略，限制用户在目标设备上可执行的命令
+
+condition:
+  all:
+    - path: access_control.command_filter_enabled
+      op: eq
+      value: true
+    - path: access_control.command_blacklist_exists
+      op: eq
+      value: true
+
+remediation: |
+  1. 堡垒机管理界面 → 策略配置 → 命令控制
+  2. 配置命令黑白名单策略
+  3. 限制高危命令（rm -rf、shutdown、init 0 等）
+  4. 按用户组设置不同的命令执行权限级别
+  5. 记录所有命令执行操作到审计日志

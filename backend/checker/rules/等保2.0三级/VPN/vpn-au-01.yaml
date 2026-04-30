@@ -1,0 +1,22 @@
+id: VPN-AU-01
+standard:
+  - 等保2.0三级
+category: 安全审计
+device_type: vpn
+severity: mid
+description: 应启用VPN日志记录功能，记录用户登录、登出和连接活动
+
+condition:
+  all:
+    - path: logging.enabled
+      op: eq
+      value: true
+    - path: logging.log_user_activities
+      op: eq
+      value: true
+
+remediation: |
+  1. VPN 管理界面 → 日志配置 → 启用日志记录
+  2. 记录用户登录/登出时间、源IP、连接时长
+  3. 配置 Syslog 服务器，将日志发送至集中日志平台
+  4. 设置日志保留时间不少于 180 天

@@ -1,0 +1,24 @@
+id: FW-AU-01
+standard:
+  - 等保2.0三级
+category: 安全审计
+device_type: firewall
+severity: mid
+description: 应启用防火墙日志记录功能，记录策略命中、连接建立和系统管理操作
+
+condition:
+  all:
+    - path: logging.enabled
+      op: eq
+      value: true
+    - path: logging.log_policy_hits
+      op: eq
+      value: true
+    - path: logging.log_admin_ops
+      op: eq
+      value: true
+
+remediation: |
+  1. 防火墙管理界面 → 日志配置 → 启用日志记录
+  2. 开启策略命中日志、会话日志和管理操作日志
+  3. 配置日志服务器（Syslog）将日志发送到集中日志平台

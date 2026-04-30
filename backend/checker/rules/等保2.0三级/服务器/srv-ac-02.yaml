@@ -1,0 +1,22 @@
+id: SRV-AC-02
+standard:
+  - 等保2.0三级
+category: 访问控制
+device_type: server
+severity: high
+description: 应已修改系统默认口令，不存在使用默认口令的账户
+
+condition:
+  all:
+    - path: accounts.default_password_changed
+      op: eq
+      value: true
+    - path: accounts.default_password_accounts
+      op: eq
+      value: 0
+
+remediation: |
+  1. 立即修改所有系统默认账户的默认口令
+  2. Linux: 检查 /etc/shadow 中是否存在空口令账户：awk -F: '($2==""){print}' /etc/shadow
+  3. Windows: 检查本地安全策略中是否存在空口令或默认口令账户
+  4. 建立默认口令修改制度和定期检查机制

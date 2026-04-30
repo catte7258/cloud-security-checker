@@ -1,0 +1,22 @@
+id: FW-IA-02
+standard:
+  - 等保2.0三级
+category: 入侵防范
+device_type: firewall
+severity: mid
+description: 应配置应用层协议过滤功能，对 HTTP、FTP、DNS 等应用协议进行深度检测
+
+condition:
+  all:
+    - path: protocol_filter.http_enabled
+      op: eq
+      value: true
+    - path: protocol_filter.application_detection_enabled
+      op: eq
+      value: true
+
+remediation: |
+  1. 防火墙管理界面 → 应用安全 → 协议过滤
+  2. 启用 HTTP 协议深度检测，过滤 SQL 注入、XSS 等攻击
+  3. 启用 FTP 协议过滤，限制文件传输类型
+  4. 配置 DNS 过滤，防范 DNS 隧道攻击

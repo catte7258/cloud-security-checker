@@ -1,0 +1,21 @@
+id: SRV-AU-02
+standard:
+  - 等保2.0三级
+category: 安全审计
+device_type: server
+severity: mid
+description: 应确保系统日志记录功能正常，日志记录包括事件日期、用户、事件类型等信息
+
+condition:
+  all:
+    - path: audit.logging_enabled
+      op: eq
+      value: true
+    - path: audit.log_content_complete
+      op: eq
+      value: true
+
+remediation: |
+  1. Linux: 检查 rsyslog 服务状态：systemctl status rsyslog；配置日志记录格式包含日期、用户、事件类型
+  2. Windows: 确保事件日志服务正在运行；事件日志属性中设置合适的日志大小和保留策略
+  3. 检查 syslog/事件日志配置，确保记录了足够的信息字段

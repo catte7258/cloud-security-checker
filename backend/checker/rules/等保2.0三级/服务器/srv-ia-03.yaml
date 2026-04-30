@@ -1,0 +1,22 @@
+id: SRV-IA-03
+standard:
+  - 等保2.0三级
+category: 入侵防范
+device_type: server
+severity: mid
+description: 应启用主机防火墙并配置入侵检测功能，对网络流量进行监控和过滤
+
+condition:
+  all:
+    - path: firewall.enabled
+      op: eq
+      value: true
+    - path: firewall.default_policy
+      op: eq
+      value: "drop"
+
+remediation: |
+  1. Linux: 启用 firewalld 或 iptables 服务，设置默认策略为 DROP
+  2. 配置 firewalld：systemctl enable firewalld && firewall-cmd --set-default-zone=drop
+  3. 安装和配置入侵检测工具如 fail2ban、AIDE
+  4. Windows: 启用 Windows Defender 防火墙，入站默认规则设为阻止

@@ -1,0 +1,22 @@
+id: VS-AU-02
+standard:
+  - 等保2.0三级
+category: 安全审计
+device_type: vuln_scanner
+severity: mid
+description: 应定义明确的扫描范围，确保覆盖所有在网资产
+
+condition:
+  all:
+    - path: scan.scope_defined
+      op: eq
+      value: true
+    - path: scan.coverage_rate
+      op: gte
+      value: 95
+
+remediation: |
+  1. 漏洞扫描系统 → 资产发现 → 扫描范围配置
+  2. 录入所有在网资产IP地址和网段
+  3. 定期进行资产发现扫描，识别新增设备
+  4. 确保扫描覆盖率不低于95%，未覆盖资产需有合理说明

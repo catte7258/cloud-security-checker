@@ -1,0 +1,22 @@
+id: SRV-IA-01
+standard:
+  - 等保2.0三级
+category: 入侵防范
+device_type: server
+severity: high
+description: 应遵循最小安装原则，仅开放业务所需的端口和服务，禁用不必要的服务
+
+condition:
+  all:
+    - path: services.unnecessary_disabled
+      op: eq
+      value: true
+    - path: ports.unnecessary_closed
+      op: eq
+      value: true
+
+remediation: |
+  1. Linux: 使用 systemctl list-unit-files 查看服务列表，禁用不必要的服务
+  2. 使用 netstat -tlnp 或 ss -tlnp 查看监听端口，关闭非业务端口
+  3. Windows: 服务管理器 → 禁用不必要的服务，防火墙规则只允许必要端口
+  4. 建立端口和服务白名单制度

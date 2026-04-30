@@ -1,0 +1,22 @@
+id: VPN-ID-03
+standard:
+  - 等保2.0三级
+category: 身份鉴别
+device_type: vpn
+severity: high
+description: 应启用双因素认证，在口令认证基础上增加第二种认证因子
+
+condition:
+  all:
+    - path: authentication.mfa_enabled
+      op: eq
+      value: true
+    - path: authentication.mfa_type
+      op: in
+      value: ["totp", "sms", "token", "biometric"]
+
+remediation: |
+  1. VPN 管理界面 → 认证策略 → 多因子认证
+  2. 启用双因素认证（口令 + 动态令牌/短信验证码/生物识别）
+  3. 集成第三方 MFA 平台（如 RSA SecurID、Google Authenticator）
+  4. 对所有管理员和用户强制启用双因素认证

@@ -1,0 +1,22 @@
+id: LA-AU-04
+standard:
+  - 等保2.0三级
+category: 安全审计
+device_type: log_audit
+severity: high
+description: 应采取保护措施确保日志数据的完整性和防篡改
+
+condition:
+  all:
+    - path: protection.integrity_protection_enabled
+      op: eq
+      value: true
+    - path: protection.audit_log_readonly
+      op: eq
+      value: true
+
+remediation: |
+  1. 日志审计系统 → 系统管理 → 安全配置
+  2. 启用日志完整性校验（如使用 HMAC 或区块链技术）
+  3. 日志数据设置为只读，禁止修改或删除原始日志
+  4. 配置操作日志记录，记录所有对审计日志的访问操作

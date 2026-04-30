@@ -1,0 +1,21 @@
+id: VS-IA-02
+standard:
+  - 等保2.0三级
+category: 入侵防范
+device_type: vuln_scanner
+severity: high
+description: 发现严重漏洞后应及时处理，高危漏洞应在规定时限内完成修复
+
+condition:
+  all:
+    - path: vuln_handling.critical_fix_timeframe_hours
+      op: exists
+    - path: vuln_handling.critical_fix_timeframe_hours
+      op: lte
+      value: 72
+
+remediation: |
+  1. 建立漏洞管理制度，明确高危漏洞修复时限
+  2. 高危漏洞应在 72 小时内完成修复或采取临时缓解措施
+  3. 中危漏洞应在 2 周内完成修复
+  4. 建立漏洞跟踪台账，记录漏洞发现、修复和复测全过程

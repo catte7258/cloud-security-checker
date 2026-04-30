@@ -1,0 +1,22 @@
+id: LA-AU-01
+standard:
+  - 等保2.0三级
+category: 安全审计
+device_type: log_audit
+severity: high
+description: 日志审计系统应覆盖所有网络设备、安全设备和服务器日志的收集
+
+condition:
+  all:
+    - path: collection.coverage_all_devices
+      op: eq
+      value: true
+    - path: collection.device_count
+      op: gte
+      value: 1
+
+remediation: |
+  1. 登录日志审计系统 → 资产管理 → 添加设备
+  2. 录入所有需要审计的网络设备、安全设备和服务器
+  3. 为每台设备配置 Syslog / SNMP Trap / Agent 日志采集方式
+  4. 确认日志采集正常，数据源覆盖全部关键设备

@@ -1,0 +1,21 @@
+id: SW-IA-01
+standard:
+  - 等保2.0三级
+category: 入侵防范
+device_type: switch
+severity: mid
+description: 应启用STP防护功能，防止生成树攻击导致网络中断
+
+condition:
+  all:
+    - path: stp_protection.bpduguard_enabled
+      op: eq
+      value: true
+    - path: stp_protection.rootguard_enabled
+      op: eq
+      value: true
+
+remediation: |
+  1. 全局启用 BPDU Guard：spanning-tree portfast bpduguard default
+  2. 接口启用 Root Guard：interface GigabitEthernet0/1 → spanning-tree guard root
+  3. 在接入层端口启用 PortFast + BPDU Guard 防止环路攻击

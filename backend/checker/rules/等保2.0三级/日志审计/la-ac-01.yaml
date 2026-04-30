@@ -1,0 +1,22 @@
+id: LA-AC-01
+standard:
+  - 等保2.0三级
+category: 访问控制
+device_type: log_audit
+severity: high
+description: 应对日志审计系统的访问进行权限控制，不同角色分配不同权限
+
+condition:
+  all:
+    - path: access_control.role_based_enabled
+      op: eq
+      value: true
+    - path: access_control.roles_separated
+      op: eq
+      value: true
+
+remediation: |
+  1. 日志审计系统 → 系统管理 → 角色管理
+  2. 创建系统管理员、安全审计员、日志查看员等角色
+  3. 按最小权限原则分配权限
+  4. 系统管理员与审计员角色分离，禁止一人身兼多角色

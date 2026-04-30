@@ -1,0 +1,23 @@
+id: BAS-AC-01
+standard:
+  - 等保2.0三级
+category: 访问控制
+device_type: bastion
+severity: high
+description: 应对用户可访问的资产进行授权管理，用户仅能访问已授权的目标设备
+
+condition:
+  all:
+    - path: access_control.asset_authorization_enabled
+      op: eq
+      value: true
+    - path: access_control.user_asset_mapping_exists
+      op: eq
+      value: true
+
+remediation: |
+  1. 堡垒机管理界面 → 资产管理 → 授权管理
+  2. 将目标设备录入资产清单
+  3. 按用户或用户组授权可访问的资产列表
+  4. 用户仅能看到和被授权访问的设备
+  5. 定期审计授权关系，撤销过期的授权

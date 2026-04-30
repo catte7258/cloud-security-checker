@@ -1,0 +1,22 @@
+id: VS-IA-03
+standard:
+  - 等保2.0三级
+category: 入侵防范
+device_type: vuln_scanner
+severity: mid
+description: 应配置告警通知机制，发现新漏洞或高危漏洞时自动通知管理员
+
+condition:
+  all:
+    - path: alert.enabled
+      op: eq
+      value: true
+    - path: alert.notification_methods
+      op: in
+      value: ["email", "sms", "webhook"]
+
+remediation: |
+  1. 漏洞扫描系统 → 告警配置 → 告警规则
+  2. 配置高危漏洞发现时自动发送告警
+  3. 设置邮件、短信或 Webhook 等多种通知方式
+  4. 告警应包含漏洞名称、影响资产、严重等级和修复建议

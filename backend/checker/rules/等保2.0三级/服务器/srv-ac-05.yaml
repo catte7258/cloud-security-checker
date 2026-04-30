@@ -1,0 +1,22 @@
+id: SRV-AC-05
+standard:
+  - 等保2.0三级
+category: 访问控制
+device_type: server
+severity: high
+description: 应限制 root 账户远程登录，仅允许通过普通用户+su/sudo方式提权
+
+condition:
+  all:
+    - path: ssh.permit_root_login
+      op: eq
+      value: "no"
+    - path: ssh.protocol_version
+      op: eq
+      value: "2"
+
+remediation: |
+  1. 编辑 /etc/ssh/sshd_config，设置 PermitRootLogin no
+  2. 设置 Protocol 2 禁用 SSHv1 协议
+  3. 重启 SSH 服务：systemctl restart sshd
+  4. 确保普通用户可通过 sudo 提权执行管理操作

@@ -1,0 +1,22 @@
+id: FW-AC-03
+standard:
+  - 等保2.0三级
+category: 访问控制
+device_type: firewall
+severity: high
+description: 应配置基于白名单的访问控制策略，精确指定源地址、目的地址和端口
+
+condition:
+  all:
+    - path: policy.whitelist_based
+      op: eq
+      value: true
+    - path: policy.rules_defined
+      op: eq
+      value: true
+
+remediation: |
+  1. 防火墙管理界面 → 安全策略 → 新建策略
+  2. 每条策略应明确指定源安全域/地址、目的安全域/地址、服务端口和动作
+  3. 拒绝使用 any-any 的宽泛策略
+  4. 按业务需求配置细粒度的白名单策略

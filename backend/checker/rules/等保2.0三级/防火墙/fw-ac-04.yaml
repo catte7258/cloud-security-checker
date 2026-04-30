@@ -1,0 +1,22 @@
+id: FW-AC-04
+standard:
+  - 等保2.0三级
+category: 访问控制
+device_type: firewall
+severity: mid
+description: 应划分不同的安全域，在不同安全域之间实施访问控制策略
+
+condition:
+  all:
+    - path: security_zone.enabled
+      op: eq
+      value: true
+    - path: security_zone.zone_count
+      op: gte
+      value: 3
+
+remediation: |
+  1. 规划网络结构，划分安全域（如：外部不可信域、DMZ域、内部可信域）
+  2. 在防火墙上配置安全区域，为每个区域分配接口
+  3. 配置区域间策略：严格控制外到内、DMZ到内的访问
+  4. 不同安全域之间默认禁止访问，按需开通策略

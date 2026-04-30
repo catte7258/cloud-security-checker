@@ -1,0 +1,21 @@
+id: SRV-AU-03
+standard:
+  - 等保2.0三级
+category: 安全审计
+device_type: server
+severity: mid
+description: 审计范围应覆盖所有用户和所有重要操作事件，确保可追溯性
+
+condition:
+  all:
+    - path: audit.coverage_all_users
+      op: eq
+      value: true
+    - path: audit.coverage_all_events
+      op: eq
+      value: true
+
+remediation: |
+  1. Linux: 配置 auditd 规则覆盖所有用户的重要操作，包括文件访问、权限变更、服务启停
+  2. Windows: 配置审核策略覆盖所有用户的登录、注销、特权使用、对象访问等
+  3. 定期验证审计日志的完整性和覆盖范围

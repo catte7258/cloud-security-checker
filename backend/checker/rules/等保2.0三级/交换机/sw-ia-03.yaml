@@ -1,0 +1,22 @@
+id: SW-IA-03
+standard:
+  - 等保2.0三级
+category: 入侵防范
+device_type: switch
+severity: mid
+description: 应启用动态ARP检测功能，防止ARP欺骗和中间人攻击
+
+condition:
+  all:
+    - path: arp_inspection.enabled
+      op: eq
+      value: true
+    - path: arp_inspection.validate_src_mac
+      op: eq
+      value: true
+
+remediation: |
+  1. 全局启用：ip arp inspection vlan VLAN列表
+  2. 配置 Trust 端口：interface GigabitEthernet0/24 → ip arp inspection trust
+  3. 启用源MAC验证：ip arp inspection validate src-mac
+  4. 配置 ARP ACL 进行静态绑定，防止 ARP 欺骗攻击

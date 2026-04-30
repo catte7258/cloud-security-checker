@@ -1,0 +1,22 @@
+id: BAS-ID-02
+standard:
+  - 等保2.0三级
+category: 身份鉴别
+device_type: bastion
+severity: high
+description: 应启用多因子认证，确保堡垒机管理员和用户使用双因素认证登录
+
+condition:
+  all:
+    - path: authentication.mfa_enabled
+      op: eq
+      value: true
+    - path: authentication.mfa_for_all_users
+      op: eq
+      value: true
+
+remediation: |
+  1. 堡垒机管理界面 → 安全配置 → 多因子认证
+  2. 启用 MFA 功能（动态令牌、短信验证码、生物识别等）
+  3. 对管理员和普通用户均强制启用双因素认证
+  4. 配置 MFA 备用策略，防止令牌丢失导致无法登录

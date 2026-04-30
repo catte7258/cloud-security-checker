@@ -1,0 +1,21 @@
+id: SW-ID-01
+standard:
+  - 等保2.0三级
+category: 身份鉴别
+device_type: switch
+severity: high
+description: 应确保交换机管理密码满足复杂度要求，密码长度不低于8位
+
+condition:
+  all:
+    - path: admin.password_min_length
+      op: gte
+      value: 8
+    - path: admin.password_encryption_enabled
+      op: eq
+      value: true
+
+remediation: |
+  1. 全局配置模式下：enable secret 新密码（加密存储）
+  2. 配置密码复杂度：service password-encryption
+  3. 设置 minimum-length 要求：security passwords min-length 8

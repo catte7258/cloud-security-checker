@@ -1,0 +1,22 @@
+id: SW-AC-01
+standard:
+  - 等保2.0三级
+category: 访问控制
+device_type: switch
+severity: mid
+description: 应启用端口安全功能，限制交换机端口的连接设备数量
+
+condition:
+  all:
+    - path: port_security.enabled
+      op: eq
+      value: true
+    - path: port_security.max_mac_count
+      op: lte
+      value: 2
+
+remediation: |
+  1. 接口配置模式：switchport port-security
+  2. 设置最大MAC地址数：switchport port-security maximum 2
+  3. 设置违规动作：switchport port-security violation shutdown
+  4. 在接入层交换机所有用户端口启用端口安全

@@ -1,0 +1,22 @@
+id: FW-AC-01
+standard:
+  - 等保2.0三级
+category: 访问控制
+device_type: firewall
+severity: high
+description: 应修改防火墙默认管理账户名和默认口令，禁止使用默认配置
+
+condition:
+  all:
+    - path: admin.default_account_modified
+      op: eq
+      value: true
+    - path: admin.default_password_changed
+      op: eq
+      value: true
+
+remediation: |
+  1. 防火墙管理界面 → 系统管理 → 管理员配置
+  2. 修改默认的 admin/root 等默认账户名称
+  3. 设置符合密码复杂度要求的新口令
+  4. 删除或禁用不必要的默认账户

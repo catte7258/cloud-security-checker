@@ -1,0 +1,22 @@
+id: BAS-AU-02
+standard:
+  - 等保2.0三级
+category: 安全审计
+device_type: bastion
+severity: mid
+description: 应能对运维操作进行审计回放，支持按用户、资产和时间检索
+
+condition:
+  all:
+    - path: audit.operation_audit_enabled
+      op: eq
+      value: true
+    - path: audit.replay_search_capable
+      op: eq
+      value: true
+
+remediation: |
+  1. 堡垒机管理界面 → 审计中心 → 操作审计
+  2. 配置按用户、目标资产、时间段等多维度检索
+  3. 支持会话录像回放和命令检索
+  4. 对高危命令操作进行重点标记和审计

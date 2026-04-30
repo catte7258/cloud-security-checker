@@ -1,0 +1,24 @@
+id: SRV-AU-01
+standard:
+  - 等保2.0三级
+category: 安全审计
+device_type: server
+severity: high
+description: 应启用系统安全审计策略，记录用户登录、权限变更和关键操作
+
+condition:
+  all:
+    - path: audit.policy_enabled
+      op: eq
+      value: true
+    - path: audit.log_login_events
+      op: eq
+      value: true
+    - path: audit.log_privilege_use
+      op: eq
+      value: true
+
+remediation: |
+  1. Linux: 配置 auditd 服务：systemctl enable auditd && systemctl start auditd
+  2. 添加审计规则监控关键操作：auditctl -w /etc/passwd -p wa -k passwd_changes
+  3. Windows: 本地安全策略 → 审核策略 → 启用审核登录事件、审核特权使用、审核账户管理

@@ -1,0 +1,22 @@
+id: FW-IA-03
+standard:
+  - 等保2.0三级
+category: 入侵防范
+device_type: firewall
+severity: mid
+description: 应配置畸形报文防护功能，丢弃非法的 IP 分片和畸形 TCP/UDP 报文
+
+condition:
+  all:
+    - path: abnormal_packet_protection.enabled
+      op: eq
+      value: true
+    - path: abnormal_packet_protection.drop_fragments
+      op: eq
+      value: true
+
+remediation: |
+  1. 防火墙管理界面 → 攻击防护 → 畸形报文防护
+  2. 启用 IP 分片报文检查，丢弃非法分片
+  3. 启用 TCP 畸形报文检查（如 SYN-FIN 同时置位）
+  4. 启用 IP 源地址选项检查和 TTL 检查

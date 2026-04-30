@@ -1,0 +1,22 @@
+id: VPN-ID-01
+standard:
+  - 等保2.0三级
+category: 身份鉴别
+device_type: vpn
+severity: high
+description: 应采用用户名/口令认证与证书认证相结合的认证方式
+
+condition:
+  all:
+    - path: authentication.method
+      op: eq
+      value: "certificate"
+    - path: authentication.password_auth_required
+      op: eq
+      value: true
+
+remediation: |
+  1. VPN 管理界面 → 认证配置 → 认证方式
+  2. 启用证书认证 + 用户名口令双因子认证
+  3. 导入并配置 CA 证书和设备证书
+  4. 禁用仅使用预共享密钥（PSK）的认证方式
