@@ -5,10 +5,16 @@ from pathlib import Path
 
 RULES_BASE_DIR = Path(__file__).parent.parent / 'rules'
 
+STANDARD_DIR_MAP = {
+    'dengbao_2_3': '等保2.0三级',
+    'cloud_security': '云计算服务安全评估',
+}
+
 
 def load_rules(standard: str, device_type: str) -> List[Dict]:
+    dir_name = STANDARD_DIR_MAP.get(standard, standard)
+    standard_dir = RULES_BASE_DIR / dir_name / device_type
     rules = []
-    standard_dir = RULES_BASE_DIR / standard / device_type
     if not standard_dir.exists():
         return rules
     for fname in sorted(os.listdir(standard_dir)):
