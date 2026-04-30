@@ -17,3 +17,4 @@ class CheckResultAdmin(admin.ModelAdmin):
 @admin.register(DeviceConfig)
 class DeviceConfigAdmin(admin.ModelAdmin):
     list_display = ('task', 'device_type')
+    list_filter = ('device_type',)
