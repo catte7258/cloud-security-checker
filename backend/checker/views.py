@@ -53,19 +53,25 @@ class CheckTaskViewSet(viewsets.ReadOnlyModelViewSet):
         )
 
         # Run checks
-        results = run_check(standard, device_type, parse_result.to_dict())
+        results = run_check(standard, device_type, parse_result.to_dict(), raw_config=config_text)
 
         # Save results
         check_results = []
         high = mid = low = 0
         for r in results:
+            actual = r['actual_value']
+            if r.get('evidence'):
+                if actual and actual != '未配置':
+                    actual += '\n\n--- 配置证据 ---\n' + r['evidence']
+                else:
+                    actual = '--- 配置证据 ---\n' + r['evidence']
             cr = CheckResult(
                 task=task,
                 rule_id=r['rule_id'],
                 category=r['category'],
                 status=r['status'],
                 severity=r['severity'],
-                actual_value=r['actual_value'],
+                actual_value=actual,
                 expected_value=r['expected_value'],
                 description=r['description'],
                 suggestion=r['suggestion'],

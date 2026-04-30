@@ -34,6 +34,6 @@ class CheckTaskDetailSerializer(serializers.ModelSerializer):
 
 class CheckCreateSerializer(serializers.Serializer):
     device_type = serializers.ChoiceField(choices=CheckTask.DEVICE_TYPE_CHOICES)
-    device_name = serializers.CharField(max_length=128, required=False, default='')
+    device_name = serializers.CharField(max_length=128, required=False, default='', allow_blank=True)
     standard = serializers.ChoiceField(choices=CheckTask.STANDARD_CHOICES)
     config_text = serializers.CharField()

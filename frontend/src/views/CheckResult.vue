@@ -24,7 +24,11 @@
         </div>
         <div v-if="r._expanded" class="result-detail">
           <div><strong>分类:</strong> {{ r.category }}</div>
-          <div><strong>实际值:</strong> <code>{{ r.actual_value }}</code></div>
+          <div v-if="r.evidence" class="evidence-block">
+            <div class="evidence-title">配置证据:</div>
+            <pre class="evidence-lines">{{ r.evidence }}</pre>
+          </div>
+          <div><strong>实际值:</strong> <code>{{ r.actual_value_display }}</code></div>
           <div><strong>期望值:</strong> <code>{{ r.expected_value }}</code></div>
           <div><strong>整改建议:</strong></div>
           <pre class="suggestion">{{ r.suggestion }}</pre>
@@ -43,10 +47,21 @@ export default {
     fails() {
       return (this.task?.results || [])
         .filter(r => r.status === 'fail')
-        .map(r => ({ ...r, _expanded: false }))
+        .map(r => {
+          const ev = this.parseEvidence(r.actual_value)
+          return { ...r, _expanded: false, evidence: ev.evidence, actual_value_display: ev.display }
+        })
     }
   },
   methods: {
+    parseEvidence(val) {
+      const sep = '--- 配置证据 ---'
+      const idx = val.indexOf(sep)
+      if (idx !== -1) {
+        return { display: val.substring(0, idx).trim(), evidence: val.substring(idx + sep.length).trim() }
+      }
+      return { display: val, evidence: '' }
+    },
     formatTime(d) { return new Date(d).toLocaleString('zh-CN') },
     rateClass(r) { return r >= 80 ? 'green' : r >= 60 ? 'yellow' : 'red' },
     async downloadReport() {
@@ -82,6 +97,9 @@ export default {
 .expand { font-size: 12px; color: #999; }
 .result-detail { padding: 0 16px 16px; font-size: 14px; }
 .result-detail code { background: #f5f5f5; padding: 2px 6px; border-radius: 3px; }
+.evidence-block { margin: 8px 0; }
+.evidence-title { font-weight: 600; font-size: 13px; color: #c62828; margin-bottom: 4px; }
+.evidence-lines { background: #fff8f8; border: 1px solid #ffcdd2; padding: 10px; border-radius: 4px; font-family: 'Consolas', monospace; font-size: 13px; white-space: pre-wrap; margin: 0; }
 .suggestion { background: #f5f5f5; padding: 12px; border-radius: 4px; white-space: pre-wrap; font-size: 13px; }
 .all-pass { background: #e8f5e9; padding: 24px; text-align: center; border-radius: 8px; font-size: 16px; color: #2e7d32; }
 .green { color: #2e7d32; font-weight: bold; }
