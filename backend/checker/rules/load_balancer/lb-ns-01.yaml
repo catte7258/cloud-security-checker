@@ -1,0 +1,20 @@
+id: LB-NS-01
+standard:
+- 等保2.0三级
+category: 网络安全
+device_type: load_balancer
+severity: high
+description: 应配置到内部网段的路由，根据业务出网策略配置智能路由
+condition:
+  all:
+  - path: routing.internal_routes_configured
+    op: eq
+    value: true
+  - path: routing.smart_routing_configured
+    op: eq
+    value: true
+remediation: '1. 配置到内部网段路由，无需访问公网的网段不添加
+
+  2. 根据出网策略配置智能路由
+
+  3. 存在一条默认路由包含全部WAN链路'

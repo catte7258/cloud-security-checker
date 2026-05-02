@@ -1,0 +1,12 @@
+id: SRV-IA-05
+standard:
+- 等保2.0三级
+category: 身份鉴别
+device_type: server
+severity: high
+description: SSH远程桌面空闲会话15分钟后应锁定（Windows）
+condition:
+  path: rdp.idle_session_lock
+  op: eq
+  value: true
+remediation: gpedit.msc → 远程桌面服务 → 会话时间限制 → 设置活动但空闲的远程桌面服务会话的时间限制 → 15分钟

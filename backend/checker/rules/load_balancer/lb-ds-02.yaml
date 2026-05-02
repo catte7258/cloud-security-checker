@@ -1,0 +1,12 @@
+id: LB-DS-02
+standard:
+- 等保2.0三级
+category: 设备安全
+device_type: load_balancer
+severity: high
+description: 若出厂链路授权不足应联系厂商扩容至20条链路
+condition:
+  path: license.link_count
+  op: gte
+  value: 20
+remediation: 联系厂商进行链路扩容，扩到20条

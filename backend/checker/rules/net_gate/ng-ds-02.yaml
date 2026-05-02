@@ -1,0 +1,25 @@
+id: NG-DS-02
+standard:
+- 等保2.0三级
+category: 设备安全
+device_type: net_gate
+severity: high
+description: 应配置HA一主一备，工作模式两台保持一致（都抢占或都不抢占），ARP更新改为1s
+condition:
+  all:
+  - path: ha.roles
+    op: eq
+    value: master_backup
+  - path: ha.mode_consistent
+    op: eq
+    value: true
+  - path: ha.arp_update
+    op: lte
+    value: 1
+remediation: '1. 一主一备，工作模式两台一致
+
+  2. HA端口四个地方(主内/主外/备内/备外)一致
+
+  3. ARP更新时间从默认30s改为1s
+
+  4. 两侧都配完才能协商成功'

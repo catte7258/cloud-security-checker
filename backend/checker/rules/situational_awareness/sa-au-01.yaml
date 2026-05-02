@@ -1,0 +1,20 @@
+id: SA-AU-01
+standard:
+- 等保2.0三级
+category: 安全审计
+device_type: situational_awareness
+severity: high
+description: 探针应配置SNMP外发（Inspurzabbix），平台告警限制带内地址访问
+condition:
+  all:
+  - path: snmp.probe_export_enabled
+    op: eq
+    value: true
+  - path: snmp.platform_alarm_restricted
+    op: eq
+    value: true
+remediation: '1. 探针配置SNMP外发，团体字Inspurzabbix
+
+  2. 平台告警限制带内地址访问
+
+  3. 平台管理仅限互联地址访问'

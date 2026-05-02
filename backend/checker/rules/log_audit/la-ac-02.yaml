@@ -1,0 +1,12 @@
+id: LA-AC-02
+standard:
+- 等保2.0三级
+category: 访问控制
+device_type: log_audit
+severity: high
+description: 应配置登录地址限制仅允许VPN、堡垒机、监控室运维主机、紧急内部管理地址
+condition:
+  path: access_control.login_ip_restricted
+  op: eq
+  value: true
+remediation: 三权分立账户分别配置登录地址白名单

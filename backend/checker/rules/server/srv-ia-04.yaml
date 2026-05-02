@@ -1,0 +1,18 @@
+id: SRV-IA-04
+standard:
+- 等保2.0三级
+category: 身份鉴别
+device_type: server
+severity: mid
+description: 应设置登录超时600秒，不显示上次登录用户名
+condition:
+  all:
+  - path: session.timeout
+    op: gte
+    value: 600
+  - path: session.hide_last_user
+    op: eq
+    value: true
+remediation: 'Linux: /etc/profile 添加 export TMOUT=600
+
+  Windows: 交互式登录:不显示最后的用户名 → 启用'

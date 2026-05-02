@@ -1,0 +1,14 @@
+id: DB-DA-01
+standard:
+- 等保2.0三级
+category: 数据安全
+device_type: database
+severity: high
+description: 所有密码应采用哈希加密存放，不以明文形式在界面显示
+condition:
+  path: password.hash_encrypted
+  op: eq
+  value: true
+remediation: 'MariaDB: select * from mysql.user验证密码非明文
+
+  PostgreSQL: 检查密码存储方式'

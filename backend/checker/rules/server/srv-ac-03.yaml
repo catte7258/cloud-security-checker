@@ -1,0 +1,18 @@
+id: SRV-AC-03
+standard:
+- 等保2.0三级
+category: 访问控制
+device_type: server
+severity: high
+description: 应删除或停用多余/过期账户，禁止共享账户，修改默认口令
+condition:
+  all:
+  - path: accounts.no_extra_accounts
+    op: eq
+    value: true
+  - path: accounts.default_password_changed
+    op: eq
+    value: true
+remediation: 'Windows: Administrator口令不为空，控制面板检查多余账户
+
+  Linux: 检查UID=0用户，passwd -l锁定多余用户'

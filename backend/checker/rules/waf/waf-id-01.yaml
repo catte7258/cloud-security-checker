@@ -1,0 +1,18 @@
+id: WAF-ID-01
+standard:
+- 等保2.0三级
+category: 入侵防范
+device_type: waf
+severity: high
+description: 应开启外到内、内到外双向安全防护
+condition:
+  all:
+  - path: security.external_to_internal
+    op: eq
+    value: true
+  - path: security.internal_to_external
+    op: eq
+    value: true
+remediation: '1. 深信服: 在安全防护中开启外到内和内到外
+
+  2. 启明星辰: 基于业务配置防护模板，填写业务信息和防护模板'

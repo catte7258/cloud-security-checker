@@ -1,0 +1,19 @@
+id: FW-AC-04
+standard:
+- 等保2.0三级
+category: 访问控制
+device_type: firewall
+severity: mid
+description: 应在管理口以外的三层接口上关闭SSH、WEBUI、Telnet功能
+condition:
+  all:
+  - path: interface.l3_ssh_disabled
+    op: eq
+    value: true
+  - path: interface.l3_webui_disabled
+    op: eq
+    value: true
+  - path: interface.l3_telnet_disabled
+    op: eq
+    value: true
+remediation: 在深信服每个接口或安全域中逐一关闭SSH/WEBUI/Telnet功能（默认开启），仅在管理口开启远程功能

@@ -1,0 +1,12 @@
+id: LA-AC-01
+standard:
+- 等保2.0三级
+category: 访问控制
+device_type: log_audit
+severity: high
+description: 三权分立账户密码应符合规则：第1位大写+第2-3位小写+第4-6位数字+第7-8位特殊字符+第9-12位小写
+condition:
+  path: account.password_complies_rule
+  op: eq
+  value: true
+remediation: 将系统自带三权分立账户密码改为符合规则的强密码

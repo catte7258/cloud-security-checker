@@ -34,32 +34,49 @@
       </div>
 
       <div class="form-group" v-if="configText">
-        <label>配置内容预览</label>
-        <textarea v-model="configText" rows="10" readonly class="preview-area"></textarea>
+        <label>配置内容（可直接编辑或粘贴）</label>
+        <textarea v-model="configText" rows="10" class="preview-area" placeholder="也可直接粘贴配置内容到此处"></textarea>
       </div>
 
       <div class="form-row">
         <div class="form-group">
-          <label>设备类型</label>
+          <label>设备类型 <span class="required">*</span></label>
           <select v-model="deviceType">
-            <option value="">自动识别</option>
+            <option value="" disabled>请选择设备类型</option>
             <option v-for="(label, val) in deviceTypes" :key="val" :value="val">{{ label }}</option>
           </select>
-          <span v-if="detectedType" class="detect-hint">识别为: {{ deviceTypes[detectedType] }}</span>
+          <span v-if="detectedType && !deviceType" class="detect-hint" @click="deviceType = detectedType">
+            {{ detecting ? '识别中...' : `建议: ${deviceTypes[detectedType] || detectedType} ${detectMethod ? '(' + detectMethod + ')' : ''} ← 点击选择` }}
+          </span>
+          <span v-if="detectError" class="detect-error">识别失败，请手动选择</span>
         </div>
         <div class="form-group">
           <label>设备名称</label>
           <input v-model="deviceName" placeholder="如: 核心交换机-01">
         </div>
-        <div class="form-group">
-          <label>检查规范</label>
-          <select v-model="standard">
-            <option v-for="(label, val) in standards" :key="val" :value="val">{{ label }}</option>
-          </select>
+        <div class="form-group hint-group">
+          <label>分析模式</label>
+          <div class="mode-row">
+            <label class="mode-option" :class="{ active: analysisMode === 'both' }">
+              <input type="radio" v-model="analysisMode" value="both" />
+              <span class="mode-title">双重分析</span>
+              <span class="mode-desc">规则库 + LLM</span>
+            </label>
+            <label class="mode-option" :class="{ active: analysisMode === 'mechanical' }">
+              <input type="radio" v-model="analysisMode" value="mechanical" />
+              <span class="mode-title">规则引擎</span>
+              <span class="mode-desc">快速 (&lt;1s)</span>
+            </label>
+            <label class="mode-option" :class="{ active: analysisMode === 'llm' }">
+              <input type="radio" v-model="analysisMode" value="llm" />
+              <span class="mode-title">LLM深度</span>
+              <span class="mode-desc">慢速 (~40s)</span>
+            </label>
+          </div>
         </div>
       </div>
-      <button @click="startCheck" :disabled="loading || !configText" class="btn-primary">
-        {{ loading ? '检查中...' : '开始检查' }}
+      <button @click="startCheck" :disabled="loading || !configText || !deviceType" class="btn-primary">
+        {{ loading ? (analysisMode === 'llm' ? 'LLM分析中…约40秒' : '分析中…') : '开始检查' }}
       </button>
       <div v-if="error" class="error-msg">{{ error }}</div>
     </div>
@@ -67,7 +84,7 @@
 </template>
 
 <script>
-import { getDeviceTypes, getStandards, detectDevice, createCheck } from '../api'
+import { getDeviceTypes, detectDevice, createCheck } from '../api'
 
 const ACCEPT_FORMATS = '.txt,.cfg,.conf,.yaml,.yml,.xml,.json,.ini,.cnf,.properties,.env,.toml'
 
@@ -77,28 +94,47 @@ export default {
       configText: '',
       deviceType: '',
       deviceName: '',
-      standard: 'dengbao_2_3',
       deviceTypes: {},
-      standards: {},
       detectedType: null,
+      detecting: false,
+      detectError: false,
+      detectMethod: '',
       loading: false,
       error: '',
       dragOver: false,
       fileName: '',
       fileSize: '',
       acceptFormats: ACCEPT_FORMATS,
+      detectTimer: null,
+      analysisMode: 'both',
     }
   },
   watch: {
-    async configText(val) {
-      if (val.length > 20) {
+    configText(val) {
+      // Debounce: wait 500ms after typing stops before calling API
+      if (this.detectTimer) clearTimeout(this.detectTimer)
+      if (!val || val.length < 20) {
+        this.detectedType = null
+        this.detecting = false
+        this.detectError = false
+        return
+      }
+      this.detecting = true
+      this.detectError = false
+      this.detectTimer = setTimeout(async () => {
         try {
           const result = await detectDevice(val)
           this.detectedType = result.device_type
-        } catch { /* ignore */ }
-      } else {
-        this.detectedType = null
-      }
+          this.detectMethod = result.method || ''
+          this.detectError = false
+        } catch {
+          this.detectError = true
+          this.detectedType = null
+          this.detectMethod = ''
+        } finally {
+          this.detecting = false
+        }
+      }, 500)
     }
   },
   methods: {
@@ -125,13 +161,20 @@ export default {
       reader.onload = (e) => {
         this.configText = e.target.result
       }
-      reader.readAsText(file)
+      reader.onerror = () => {
+        this.error = '文件读取失败，请检查文件编码（需UTF-8）'
+      }
+      reader.readAsText(file, 'UTF-8')
     },
     removeFile() {
       this.configText = ''
       this.fileName = ''
       this.fileSize = ''
+      this.deviceType = ''
       this.detectedType = null
+      this.detectMethod = ''
+      this.detecting = false
+      this.detectError = false
       this.$refs.fileInput.value = ''
     },
     formatSize(bytes) {
@@ -140,26 +183,39 @@ export default {
       return (bytes / (1024 * 1024)).toFixed(1) + ' MB'
     },
     async startCheck() {
+      if (!this.deviceType) return
       this.loading = true
       this.error = ''
       try {
         const result = await createCheck({
-          device_type: this.deviceType || this.detectedType,
+          device_type: this.deviceType,
           device_name: this.deviceName,
-          standard: this.standard,
           config_text: this.configText,
         })
-        this.$router.push(`/check/${result.id}`)
+        // Navigate with flag indicating LLM analysis is pending
+        this.$router.push({ path: `/check/${result.id}`, query: { llm: 'pending' } })
       } catch (e) {
-        this.error = e.response?.data?.error || '检查执行失败，请重试'
+        const msg = e.response?.data
+        if (typeof msg === 'object' && msg.device_type) {
+          this.error = `设备类型: ${msg.device_type}`
+        } else if (typeof msg === 'object' && msg.detail) {
+          this.error = msg.detail
+        } else if (typeof msg === 'string') {
+          this.error = msg
+        } else {
+          this.error = '检查执行失败，请重试'
+        }
       } finally {
         this.loading = false
       }
     }
   },
   async mounted() {
-    this.deviceTypes = await getDeviceTypes()
-    this.standards = await getStandards()
+    try {
+      this.deviceTypes = await getDeviceTypes()
+    } catch {
+      this.error = '加载设备类型失败，请刷新重试'
+    }
   }
 }
 </script>
@@ -195,6 +251,21 @@ export default {
 select, input { width: 100%; padding: 8px 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px; box-sizing: border-box; }
 textarea { width: 100%; padding: 8px 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px; box-sizing: border-box; }
 .detect-hint { font-size: 12px; color: #1a237e; margin-left: 8px; }
+.detect-error { font-size: 12px; color: #c62828; margin-left: 8px; }
+.required { color: #c62828; }
+.hint-group { display: flex; flex-direction: column; justify-content: flex-end; }
+.mode-row { display: flex; gap: 8px; }
+.mode-option {
+  flex: 1; border: 2px solid #e0e0e0; border-radius: 8px; padding: 10px 12px;
+  cursor: pointer; text-align: center; transition: all 0.2s; display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+.mode-option:hover { border-color: #1a237e; background: #f0f1fa; }
+.mode-option.active { border-color: #1a237e; background: #e8e9f5; }
+.mode-option input { display: none; }
+.mode-title { font-weight: 600; font-size: 14px; color: #333; }
+.mode-desc { font-size: 11px; color: #999; }
+.mode-option.active .mode-title { color: #1a237e; }
+.mode-option.active .mode-desc { color: #1a237e; }
 .btn-primary { background: #1a237e; color: #fff; border: none; padding: 10px 32px; border-radius: 4px; font-size: 15px; cursor: pointer; }
 .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
 .error-msg { color: #c62828; margin-top: 8px; }

@@ -1,0 +1,22 @@
+id: LB-AC-02
+standard:
+- 等保2.0三级
+category: 访问控制
+device_type: load_balancer
+severity: mid
+description: 公网IP逐个配置到接口且配置WAN属性，每条链路开启健康检查
+condition:
+  all:
+  - path: interface.wan_property_set
+    op: eq
+    value: true
+  - path: interface.health_check_enabled
+    op: eq
+    value: true
+remediation: '1. 公网IP逐个配置到接口
+
+  2. 配置WAN属性
+
+  3. 每条链路开启健康检查
+
+  4. 配置详细接口描述'

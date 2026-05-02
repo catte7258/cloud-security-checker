@@ -1,0 +1,25 @@
+id: CD-DS-01
+standard:
+- 等保2.0三级
+category: 设备安全
+device_type: crypto_device
+severity: high
+description: 应完成初始化（清空所有密钥及管理信息），绑定3个管理员USBKey和1个操作员USBKey
+condition:
+  all:
+  - path: init.completed
+    op: eq
+    value: true
+  - path: admin.key_count
+    op: eq
+    value: 3
+  - path: operator.key_count
+    op: eq
+    value: 1
+remediation: '1. 初始化密码机及销毁密钥
+
+  2. 依次插入3枚管理员USBKey（默认PIN: 12345678）
+
+  3. 插入1枚操作员USBKey
+
+  4. 操作员KEY需长期插在设备上'

@@ -1,0 +1,23 @@
+id: BAS-IA-01
+standard:
+- 等保2.0三级
+category: 身份鉴别
+device_type: bastion
+severity: high
+description: 应完成系统初始化和授权导入，修改默认密码
+condition:
+  all:
+  - path: system.initialized
+    op: eq
+    value: true
+  - path: license.imported
+    op: eq
+    value: true
+  - path: account.default_password_changed
+    op: eq
+    value: true
+remediation: '1. 完成System Initialization
+
+  2. 下载授权申请文件发给启明工程师获取正式授权
+
+  3. 修改sysadmin默认密码'

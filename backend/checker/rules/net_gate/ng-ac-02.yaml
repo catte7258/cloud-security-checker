@@ -1,0 +1,12 @@
+id: NG-AC-02
+standard:
+- 等保2.0三级
+category: 访问控制
+device_type: net_gate
+severity: mid
+description: 内外网业务路由应单独配置
+condition:
+  path: routing.internal_external_separated
+  op: eq
+  value: true
+remediation: 内外网分别配置业务路由

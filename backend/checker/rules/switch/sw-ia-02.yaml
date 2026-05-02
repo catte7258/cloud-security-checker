@@ -1,0 +1,16 @@
+id: SW-IA-02
+standard:
+- 等保2.0三级
+category: 身份鉴别
+device_type: switch
+severity: high
+description: 应关闭不必要的管理服务（Telnet等），仅开启SSH管理
+condition:
+  all:
+  - path: services.telnet_disabled
+    op: eq
+    value: true
+  - path: services.ssh_enabled
+    op: eq
+    value: true
+remediation: 关闭Telnet服务，仅保留SSH作为远程管理方式

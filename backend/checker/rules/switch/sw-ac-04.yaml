@@ -1,0 +1,12 @@
+id: SW-AC-04
+standard:
+- 等保2.0三级
+category: 访问控制
+device_type: switch
+severity: mid
+description: 上下联端口监控应已配置
+condition:
+  path: monitoring.uplink_downlink_configured
+  op: eq
+  value: true
+remediation: 在网管系统中添加上下联端口监控，设置告警阈值

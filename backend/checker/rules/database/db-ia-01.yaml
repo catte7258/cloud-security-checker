@@ -1,0 +1,16 @@
+id: DB-IA-01
+standard:
+- 等保2.0三级
+category: 身份鉴别
+device_type: database
+severity: high
+description: 数据库密码应至少包含大小写字母、数字、特殊字符中三类，长度≥8位
+condition:
+  all:
+  - path: password.complexity_class
+    op: gte
+    value: 3
+  - path: password.min_length
+    op: gte
+    value: 8
+remediation: 'MariaDB/PostgreSQL: 产品预置密码复杂度策略，使用弱密码登录测试验证'

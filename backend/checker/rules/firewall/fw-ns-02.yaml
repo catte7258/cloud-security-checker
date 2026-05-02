@@ -1,0 +1,18 @@
+id: FW-NS-02
+standard:
+- 等保2.0三级
+category: 网络安全
+device_type: firewall
+severity: mid
+description: 病毒库版本应保持最新，支持自动更新或手动获取升级包
+condition:
+  any:
+  - path: av.auto_update_enabled
+    op: eq
+    value: true
+  - path: av.latest_version
+    op: eq
+    value: true
+remediation: '1. 若可出外网：开启自动更新
+
+  2. 若不可出外网：咨询厂商获取升级包手动更新'

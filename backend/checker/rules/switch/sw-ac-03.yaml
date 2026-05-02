@@ -1,0 +1,12 @@
+id: SW-AC-03
+standard:
+- 等保2.0三级
+category: 访问控制
+device_type: switch
+severity: mid
+description: 同一设备下行链路应按设备分组聚合（同设备2条一组）
+condition:
+  path: aggregation.per_device_grouping
+  op: eq
+  value: true
+remediation: 连接同一台设备的链路组成一组链路聚合，不可跨设备混聚

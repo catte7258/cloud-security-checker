@@ -1,0 +1,16 @@
+id: SRV-AU-03
+standard:
+- 等保2.0三级
+category: 安全审计
+device_type: server
+severity: mid
+description: 'Windows: 应审计策略更改、登录事件、对象访问、进程跟踪、系统事件等'
+condition:
+  all:
+  - path: audit.policy_change
+    op: eq
+    value: success
+  - path: audit.logon_events
+    op: eq
+    value: success,failure
+remediation: 本地安全策略 → 审核策略 → 全部开启审核（成功/成功+失败）

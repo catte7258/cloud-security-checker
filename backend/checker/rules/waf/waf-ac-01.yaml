@@ -1,0 +1,22 @@
+id: WAF-AC-01
+standard:
+- 等保2.0三级
+category: 访问控制
+device_type: waf
+severity: high
+description: 业务接口应配置为虚拟网线/透明桥模式，开启端口联动
+condition:
+  all:
+  - path: interface.mode
+    op: in
+    value:
+    - virtual_wire
+    - transparent_bridge
+  - path: interface.port_linkage_enabled
+    op: eq
+    value: true
+remediation: '1. 深信服: 第一个万兆口为untrust(上联防火墙)，第二个为trust(下联核心)，配置虚拟网线
+
+  2. 启明星辰: 前两个万兆口配置透明桥
+
+  3. 开启端口联动组'

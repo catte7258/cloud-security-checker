@@ -1,0 +1,14 @@
+id: SRV-ID-03
+standard:
+- 等保2.0三级
+category: 入侵防范
+device_type: server
+severity: mid
+description: 应关闭非必要的系统服务（Alerter/Computer Browser/Messenger/remote Registry等）
+condition:
+  path: services.unnecessary_closed
+  op: eq
+  value: true
+remediation: 'Windows: 服务管理器检查
+
+  Linux: chkconfig --list 检查并关闭isdn/portmap/sendmail/netfs/ftp/telnet/rlogin'

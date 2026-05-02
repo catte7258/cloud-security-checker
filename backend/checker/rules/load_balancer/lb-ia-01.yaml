@@ -1,0 +1,12 @@
+id: LB-IA-01
+standard:
+- 等保2.0三级
+category: 身份鉴别
+device_type: load_balancer
+severity: high
+description: 应添加三元账号
+condition:
+  path: account.three_role_separation
+  op: eq
+  value: true
+remediation: 在用户管理中添加三元账号（系统管理员/安全管理员/审计管理员）

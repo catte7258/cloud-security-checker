@@ -1,0 +1,14 @@
+id: SRV-IA-01
+standard:
+- 等保2.0三级
+category: 身份鉴别
+device_type: server
+severity: high
+description: 应禁止root/Administrator以外的UID=0用户存在
+condition:
+  path: accounts.no_extra_uid_zero
+  op: eq
+  value: true
+remediation: 'Linux: awk -F: ''$3==0{print $1}'' /etc/passwd | grep -v root
+
+  Windows: 检查Administrators组成员'

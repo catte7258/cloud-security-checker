@@ -1,0 +1,20 @@
+id: FW-AC-02
+standard:
+- 等保2.0三级
+category: 访问控制
+device_type: firewall
+severity: high
+description: WEB控制台仅允许VPN、堡垒机、运维监控室、紧急运维地址访问，禁止全地址访问管理口
+condition:
+  all:
+  - path: web_console.ip_restriction_enabled
+    op: eq
+    value: true
+  - path: web_console.default_deny_all
+    op: eq
+    value: true
+remediation: '1. WEB控制台访问控制 → 添加允许策略（来源：带外管理区管理地址）
+
+  2. 添加拒绝策略（全部区域全部地址）
+
+  3. 三层接口关闭SSH/WEBUI/Telnet'

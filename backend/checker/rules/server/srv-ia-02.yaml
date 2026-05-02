@@ -1,0 +1,18 @@
+id: SRV-IA-02
+standard:
+- 等保2.0三级
+category: 身份鉴别
+device_type: server
+severity: high
+description: 应禁止空密码账户存在，禁止空密码SSH登录
+condition:
+  all:
+  - path: accounts.no_empty_passwords
+    op: eq
+    value: true
+  - path: ssh.permit_empty_passwords
+    op: eq
+    value: 'no'
+remediation: 'Linux: awk -F: ''length($2)==0{print $1}'' /etc/shadow
+
+  /etc/ssh/sshd_config: PermitEmptyPasswords no'

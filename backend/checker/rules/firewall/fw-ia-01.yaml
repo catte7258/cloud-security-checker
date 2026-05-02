@@ -1,0 +1,20 @@
+id: FW-IA-01
+standard:
+- 等保2.0三级
+category: 身份鉴别
+device_type: firewall
+severity: high
+description: 应配置带外管理口地址及网关，开启WEBUI、SSH、SNMP访问权限
+condition:
+  all:
+  - path: management.oob_ip_configured
+    op: eq
+    value: true
+  - path: management.oob_gateway_configured
+    op: eq
+    value: true
+remediation: '1. 配置带外管理口地址
+
+  2. 配置带外管理口网关
+
+  3. 开启WEBUI、SSH、SNMP访问权限'

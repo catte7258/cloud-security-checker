@@ -1,0 +1,20 @@
+id: NG-DS-01
+standard:
+- 等保2.0三级
+category: 设备安全
+device_type: net_gate
+severity: high
+description: 应联系厂商获取最新授权和升级包，导入后重启网闸
+condition:
+  all:
+  - path: license.imported
+    op: eq
+    value: true
+  - path: system.upgraded_and_rebooted
+    op: eq
+    value: true
+remediation: '1. 联系厂家获取最新授权和升级包
+
+  2. 导入后重启网闸
+
+  3. 网御星云默认: 内网 https://10.0.0.1:8889 外网 https://10.0.0.2:8889'

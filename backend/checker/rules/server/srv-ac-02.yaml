@@ -1,0 +1,18 @@
+id: SRV-AC-02
+standard:
+- 等保2.0三级
+category: 访问控制
+device_type: server
+severity: high
+description: 'Linux: 密码长度最小8位，至少包含大小写字母、数字、特殊字符中3类'
+condition:
+  all:
+  - path: password.min_length
+    op: gte
+    value: 8
+  - path: password.min_class
+    op: gte
+    value: 3
+remediation: '编辑 /etc/security/pwquality.conf: minlen=8, minclass=3
+
+  Ubuntu: /etc/pam.d/common-password 添加 minclass=3 minlen=8'

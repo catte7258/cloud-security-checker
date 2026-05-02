@@ -1,0 +1,23 @@
+id: LB-AU-01
+standard:
+- 等保2.0三级
+category: 安全审计
+device_type: load_balancer
+severity: high
+description: 应配置SNMP（Inspurzabbix）、NTP、Syslog日志
+condition:
+  all:
+  - path: snmp.community
+    op: eq
+    value: Inspurzabbix
+  - path: ntp.enabled
+    op: eq
+    value: true
+  - path: syslog.enabled
+    op: eq
+    value: true
+remediation: '1. 配置SNMP团体字Inspurzabbix，源IP限制带内地址段
+
+  2. 配置NTP
+
+  3. 配置Syslog并设置日志等级'

@@ -1,0 +1,20 @@
+id: VPN-AC-02
+standard:
+- 等保2.0三级
+category: 访问控制
+device_type: vpn
+severity: high
+description: 资源管理仅添加必要的堡垒机地址，对用户分配资源进行角色授权
+condition:
+  all:
+  - path: resources.limited_to_bastion
+    op: eq
+    value: true
+  - path: resources.role_authorized
+    op: eq
+    value: true
+remediation: '1. 仅添加两个区堡垒机地址
+
+  2. 对导入的用户分配资源
+
+  3. 配置角色授权'

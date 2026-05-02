@@ -1,0 +1,12 @@
+id: SRV-AU-02
+standard:
+- 等保2.0三级
+category: 安全审计
+device_type: server
+severity: high
+description: 应配置SSH日志级别为INFO，记录登录和注销活动
+condition:
+  path: ssh.log_level
+  op: eq
+  value: INFO
+remediation: '/etc/ssh/sshd_config: LogLevel INFO'

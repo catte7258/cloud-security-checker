@@ -1,0 +1,12 @@
+id: DB-BC-02
+standard:
+- 等保2.0三级
+category: 边界安全
+device_type: database
+severity: high
+description: MariaDB应通过ingress方式仅暴露一个统一连接地址，防止多主写入冲突
+condition:
+  path: network.unified_ingress_address
+  op: eq
+  value: true
+remediation: 查看svc endpoint是否为ingress pod ip

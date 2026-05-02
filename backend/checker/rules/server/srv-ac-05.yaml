@@ -1,0 +1,14 @@
+id: SRV-AC-05
+standard:
+- 等保2.0三级
+category: 访问控制
+device_type: server
+severity: mid
+description: 应禁止使用最近5次使用过的密码
+condition:
+  path: password.remember_count
+  op: gte
+  value: 5
+remediation: 'Windows: 强制密码历史设置为5
+
+  Linux: /etc/pam.d/system-auth 添加 remember=5'

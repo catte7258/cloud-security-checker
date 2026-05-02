@@ -1,0 +1,16 @@
+id: DD-DS-01
+standard:
+- 等保2.0三级
+category: 设备安全
+device_type: ddos
+severity: high
+description: 应联系厂商导入正式授权（中新金盾/绿盟/H3C）
+condition:
+  path: license.imported
+  op: eq
+  value: true
+remediation: '1. 联系厂商索要授权
+
+  2. 在WEB界面导入授权
+
+  3. 绿盟双主模式: DDOS01为Master, DDOS02为Slave'

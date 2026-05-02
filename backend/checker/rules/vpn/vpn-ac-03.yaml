@@ -1,0 +1,16 @@
+id: VPN-AC-03
+standard:
+- 等保2.0三级
+category: 访问控制
+device_type: vpn
+severity: mid
+description: 应配置虚拟地址池，以虚拟IP为源地址访问资源（组建集群前操作）
+condition:
+  path: virtual_ip.pool_configured
+  op: eq
+  value: true
+remediation: '1. 配置虚拟地址池
+
+  2. 核心交换机添加到虚拟路由网段的路由，下一跳指向VPN互联地址
+
+  3. 组建集群前操作'

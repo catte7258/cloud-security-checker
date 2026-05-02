@@ -1,0 +1,12 @@
+id: DB-BC-03
+standard:
+- 等保2.0三级
+category: 边界安全
+device_type: database
+severity: high
+description: K8S Service应关闭NodePort，防止内部通信端口暴露到外网
+condition:
+  path: network.nodeport_disabled
+  op: eq
+  value: true
+remediation: kubectl get svc -n common | grep -i nodeport（应无结果）

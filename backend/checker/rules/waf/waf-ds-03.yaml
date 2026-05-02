@@ -1,0 +1,20 @@
+id: WAF-DS-03
+standard:
+- 等保2.0三级
+category: 设备安全
+device_type: waf
+severity: mid
+description: 上线前通过acheck巡检并升级至推荐版本，有IPv6业务时开启双栈
+condition:
+  all:
+  - path: version.pre_deployment_checked
+    op: eq
+    value: true
+  - path: version.is_recommended
+    op: eq
+    value: true
+remediation: '1. acheck巡检并升级补丁
+
+  2. 升级至推荐版本（深信服: 8.0.23 / 启明星辰: V7081）
+
+  3. 如有IPv6业务，开启IPv4/IPv6双栈'

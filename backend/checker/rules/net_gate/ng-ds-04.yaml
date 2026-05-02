@@ -1,0 +1,12 @@
+id: NG-DS-04
+standard:
+- 等保2.0三级
+category: 设备安全
+device_type: net_gate
+severity: mid
+description: 网御星云低端网闸默认通道200应放开至400
+condition:
+  path: system.channel_limit
+  op: gte
+  value: 400
+remediation: 联系厂商工程师将通道数从200放开到400

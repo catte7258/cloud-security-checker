@@ -1,0 +1,12 @@
+id: SRV-IA-03
+standard:
+- 等保2.0三级
+category: 身份鉴别
+device_type: server
+severity: mid
+description: 应设置密码到期前7天提醒
+condition:
+  path: password.warn_age
+  op: eq
+  value: 7
+remediation: '编辑 /etc/login.defs: PASS_WARN_AGE 7'

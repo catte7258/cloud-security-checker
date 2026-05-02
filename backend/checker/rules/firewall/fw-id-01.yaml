@@ -1,0 +1,16 @@
+id: FW-ID-01
+standard:
+- 等保2.0三级
+category: 入侵防范
+device_type: firewall
+severity: high
+description: 应开启全局IPS和全局AV防护功能
+condition:
+  all:
+  - path: security.ips_enabled
+    op: eq
+    value: true
+  - path: security.av_enabled
+    op: eq
+    value: true
+remediation: 在网络 → 安全防护中开启全局IPS和全局AV

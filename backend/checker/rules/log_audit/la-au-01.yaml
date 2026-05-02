@@ -1,0 +1,20 @@
+id: LA-AU-01
+standard:
+- 等保2.0三级
+category: 安全审计
+device_type: log_audit
+severity: high
+description: 应添加全部网络及安全设备为日志源（被动采集），验证日志收集正常
+condition:
+  all:
+  - path: log_sources.all_devices_added
+    op: eq
+    value: true
+  - path: log_sources.collection_verified
+    op: eq
+    value: true
+remediation: '1. 配置 → 数据来源 → 被动采集
+
+  2. 逐个新增或批量导入日志源
+
+  3. 产生测试日志验证收集'

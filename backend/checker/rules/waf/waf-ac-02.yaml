@@ -1,0 +1,16 @@
+id: WAF-AC-02
+standard:
+- 等保2.0三级
+category: 访问控制
+device_type: waf
+severity: high
+description: WAF配置全放通策略，通过防火墙明细路由和核心策略路由控制流量，过WAF流量全部防护
+condition:
+  path: policy.pass_through_with_protection
+  op: eq
+  value: true
+remediation: '1. 配置全放通策略
+
+  2. 通过防火墙/核心路由控制哪些流量过WAF
+
+  3. 过WAF流量全部进行安全防护'

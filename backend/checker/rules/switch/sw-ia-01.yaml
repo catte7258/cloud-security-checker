@@ -1,0 +1,16 @@
+id: SW-IA-01
+standard:
+- 等保2.0三级
+category: 身份鉴别
+device_type: switch
+severity: high
+description: 应配置交换机管理口IP和默认网关
+condition:
+  all:
+  - path: management.ip_configured
+    op: eq
+    value: true
+  - path: management.gateway_configured
+    op: eq
+    value: true
+remediation: 配置管理口IP地址和默认网关，确保带外管理可达

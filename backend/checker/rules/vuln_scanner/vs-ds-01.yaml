@@ -1,0 +1,20 @@
+id: VS-DS-01
+standard:
+- 等保2.0三级
+category: 设备安全
+device_type: vuln_scanner
+severity: high
+description: 应导入正式授权证书（完全付款情况），记录序列号发给绿盟厂家申请
+condition:
+  all:
+  - path: license.imported
+    op: eq
+    value: true
+  - path: license.is_official
+    op: eq
+    value: true
+remediation: '1. 记录漏洞扫描盒子序列号
+
+  2. 邮寄绿盟厂家王远(18660193108)申请授权
+
+  3. 确认为正式证书（完全付款情况）后导入'

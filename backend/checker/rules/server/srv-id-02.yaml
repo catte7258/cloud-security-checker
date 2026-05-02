@@ -1,0 +1,14 @@
+id: SRV-ID-02
+standard:
+- 等保2.0三级
+category: 入侵防范
+device_type: server
+severity: high
+description: 应开启操作系统防火墙
+condition:
+  path: firewall.enabled
+  op: eq
+  value: true
+remediation: 'Windows: 控制面板 → Windows防火墙 → 启用
+
+  Linux: systemctl start firewalld / ufw enable'

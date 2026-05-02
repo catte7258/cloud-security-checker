@@ -1,0 +1,18 @@
+id: SA-DS-05
+standard:
+- 等保2.0三级
+category: 设备安全
+device_type: situational_awareness
+severity: mid
+description: 应升级至推荐版本：平台3.0.62+acheck / 探针3.0.36+acheck
+condition:
+  all:
+  - path: version.platform
+    op: eq
+    value: 3.0.62
+  - path: version.probe
+    op: eq
+    value: 3.0.36
+remediation: '1. 态势感知平台升级至3.0.62+acheck打补丁
+
+  2. 态势感知探针升级至3.0.36+acheck打补丁'

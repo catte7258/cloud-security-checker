@@ -1,0 +1,16 @@
+id: SW-AU-01
+standard:
+- 等保2.0三级
+category: 安全审计
+device_type: switch
+severity: high
+description: 应配置SNMP监控并限制访问源IP
+condition:
+  all:
+  - path: snmp.configured
+    op: eq
+    value: true
+  - path: snmp.source_ip_restricted
+    op: eq
+    value: true
+remediation: 配置SNMPv3或SNMPv2c+访问控制列表，限制允许查询的源IP

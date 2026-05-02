@@ -1,0 +1,12 @@
+id: DD-AU-01
+standard:
+- 等保2.0三级
+category: 安全审计
+device_type: ddos
+severity: high
+description: 应配置SNMP监控（SNMPv1/v2c/v3）
+condition:
+  path: snmp.configured
+  op: eq
+  value: true
+remediation: 配置SNMP视图、用户、团体名称、访问源地址和访问权限

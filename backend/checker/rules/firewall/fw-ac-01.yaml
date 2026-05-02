@@ -1,0 +1,23 @@
+id: FW-AC-01
+standard:
+- 等保2.0三级
+category: 访问控制
+device_type: firewall
+severity: high
+description: 应配置三权分立管理员账号，使用12位复杂密码（大小写字母+数字+符号）
+condition:
+  all:
+  - path: account.three_role_separation
+    op: eq
+    value: true
+  - path: account.password_length
+    op: gte
+    value: 12
+  - path: account.password_complexity
+    op: eq
+    value: true
+remediation: '1. 系统管理 → 管理员配置
+
+  2. 分别创建系统管理员、安全管理员、审计管理员
+
+  3. 使用密码生成器生成12位复杂密码'

@@ -1,0 +1,12 @@
+id: SRV-ID-04
+standard:
+- 等保2.0三级
+category: 入侵防范
+device_type: server
+severity: mid
+description: 应修改SSH默认端口为非常用端口
+condition:
+  path: ssh.port
+  op: neq
+  value: 22
+remediation: 编辑 /etc/ssh/sshd_config 修改Port值为非常用端口

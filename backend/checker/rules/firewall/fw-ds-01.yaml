@@ -1,0 +1,25 @@
+id: FW-DS-01
+standard:
+- 等保2.0三级
+category: 设备安全
+device_type: firewall
+severity: high
+description: 应配置HA主备模式，心跳口使用LACP聚合，开启配置同步
+condition:
+  all:
+  - path: ha.mode
+    op: eq
+    value: active_standby
+  - path: ha.heartbeat_aggregation
+    op: eq
+    value: LACP
+  - path: ha.config_sync_enabled
+    op: eq
+    value: true
+remediation: '1. 选择前两个业务口做HA心跳口
+
+  2. 配置为LACP聚合口
+
+  3. 配置高可用双机热备
+
+  4. 开启配置同步'

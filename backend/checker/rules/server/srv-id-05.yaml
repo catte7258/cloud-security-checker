@@ -1,0 +1,12 @@
+id: SRV-ID-05
+standard:
+- 等保2.0三级
+category: 入侵防范
+device_type: server
+severity: low
+description: '应设置屏幕保护自动锁定（Windows: 10分钟）'
+condition:
+  path: screen_lock.enabled
+  op: eq
+  value: true
+remediation: 控制面板 → 外观 → 显示 → 屏幕保护程序，等待10分钟，恢复时使用密码保护

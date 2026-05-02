@@ -1,0 +1,12 @@
+id: SRV-DA-02
+standard:
+- 等保2.0三级
+category: 数据安全
+device_type: server
+severity: low
+description: Windows应关机时清除虚拟内存页面文件
+condition:
+  path: security.clear_virtual_memory
+  op: eq
+  value: true
+remediation: 本地安全策略 → 安全选项 → 关机:清除虚拟内存页面文件 → 已启用

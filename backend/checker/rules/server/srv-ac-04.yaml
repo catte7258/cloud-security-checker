@@ -1,0 +1,18 @@
+id: SRV-AC-04
+standard:
+- 等保2.0三级
+category: 访问控制
+device_type: server
+severity: high
+description: 应配置账户锁定策略：登录失败10次锁定30分钟
+condition:
+  all:
+  - path: account_lockout.threshold
+    op: lte
+    value: 10
+  - path: account_lockout.duration
+    op: gte
+    value: 30
+remediation: 'Windows: 本地安全策略 → 账户锁定策略，设置阈值10次，锁定时间30分钟
+
+  Linux: pam_faillock.so deny=10 unlock_time=1800'

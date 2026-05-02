@@ -1,0 +1,22 @@
+id: DD-DS-02
+standard:
+- 等保2.0三级
+category: 设备安全
+device_type: ddos
+severity: high
+description: 应配置集群/双主模式及心跳口同步
+condition:
+  all:
+  - path: cluster.configured
+    op: eq
+    value: true
+  - path: cluster.sync_enabled
+    op: eq
+    value: true
+remediation: '1. 选择一个非通道口作为心跳口
+
+  2. 配置集群同步地址
+
+  3. 绿盟: 配置Active-Active，开启实时状态同步600秒
+
+  4. H3C: 主管理添加节点，等待60秒激活'

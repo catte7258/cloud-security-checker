@@ -1,0 +1,18 @@
+id: SRV-AU-01
+standard:
+- 等保2.0三级
+category: 安全审计
+device_type: server
+severity: high
+description: 应开启auditd审计服务和rsyslog日志服务
+condition:
+  all:
+  - path: audit.auditd_enabled
+    op: eq
+    value: true
+  - path: audit.rsyslog_enabled
+    op: eq
+    value: true
+remediation: 'Linux: systemctl start auditd && systemctl start rsyslog
+
+  Windows: 审核策略全部设置为成功或成功/失败'

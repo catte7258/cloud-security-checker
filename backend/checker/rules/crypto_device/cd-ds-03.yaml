@@ -1,0 +1,20 @@
+id: CD-DS-03
+standard:
+- 等保2.0三级
+category: 设备安全
+device_type: crypto_device
+severity: high
+description: 应修改默认管理密码为复杂密码，配置网络IP后重启生效
+condition:
+  all:
+  - path: network.ip_configured
+    op: eq
+    value: true
+  - path: account.default_password_changed
+    op: eq
+    value: true
+remediation: '1. 登录 https://192.168.1.2 (Admin/Admin1234)
+
+  2. 修改网络设定 → 保存 → 重启
+
+  3. 第一时间修改密码为复杂密码'

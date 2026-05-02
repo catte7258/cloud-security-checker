@@ -1,0 +1,18 @@
+id: CD-DS-04
+standard:
+- 等保2.0三级
+category: 设备安全
+device_type: crypto_device
+severity: mid
+description: 密码设备应接入带内管理交换机，电0和电1默认绑定聚合模式(mode=1)
+condition:
+  all:
+  - path: network.connected_to_mgmt_switch
+    op: eq
+    value: true
+  - path: network.port_bonding
+    op: eq
+    value: mode1
+remediation: '1. 密码设备接入带内管理交换机
+
+  2. 电0+电1双千兆电口默认绑定聚合，任一插入即可联通'

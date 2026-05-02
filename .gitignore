@@ -8,6 +8,7 @@ build/
 
 # Django
 *.sqlite3
+db.sqlite3
 media/
 
 # IDE
@@ -29,3 +30,18 @@ frontend/dist/
 .env
 .venv/
 venv/
+
+# Database
+db.sqlite3
+
+# LLM runtime files
+llm_prompt.txt
+llm_task_id.txt
+llm_result.json
+rule_suggestions.yaml
+
+# Backup files from rule optimizer
+*.yaml.bak
+
+# Pytest cache
+.pytest_cache/

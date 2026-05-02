@@ -1,0 +1,12 @@
+id: LA-IA-01
+standard:
+- 等保2.0三级
+category: 身份鉴别
+device_type: log_audit
+severity: high
+description: 首次登录后应立即修改默认密码或创建新管理员账号并删除默认账号
+condition:
+  path: account.default_password_changed
+  op: eq
+  value: true
+remediation: 登录 https://IP → 修改admin默认密码（secCsap@12345）→ 创建新管理员并删除默认账号

@@ -1,0 +1,18 @@
+id: DB-BC-01
+standard:
+- 等保2.0三级
+category: 边界安全
+device_type: database
+severity: high
+description: 数据库最大并发连接数应限制为8192，角色连接数限制为150
+condition:
+  all:
+  - path: connection.max_connections
+    op: lte
+    value: 8192
+  - path: connection.role_max_connections
+    op: lte
+    value: 150
+remediation: '1. 模拟并发用户连接测试8192限制
+
+  2. 模拟单一用户连接测试150限制'

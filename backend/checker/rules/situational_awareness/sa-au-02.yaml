@@ -1,0 +1,12 @@
+id: SA-AU-02
+standard:
+- 等保2.0三级
+category: 安全审计
+device_type: situational_awareness
+severity: mid
+description: 态势感知平台应配置Syslog外发
+condition:
+  path: syslog.platform_export_enabled
+  op: eq
+  value: true
+remediation: 态势感知平台 → 响应工具 → 开放共享 → 配置Syslog外发

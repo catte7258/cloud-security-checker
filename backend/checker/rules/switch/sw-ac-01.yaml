@@ -1,0 +1,16 @@
+id: SW-AC-01
+standard:
+- 等保2.0三级
+category: 访问控制
+device_type: switch
+severity: high
+description: 外网链路应双线双路由接入，交换机设备间互联使用标准链路（华三2×10G+1×1G/浪思2×40G+1×10G）
+condition:
+  path: topology.dual_line_dual_route
+  op: eq
+  value: true
+remediation: '1. 分线交换机配置双线接入
+
+  2. 配置双路由
+
+  3. 华三: 2条10G+1条1G互联 / 浪思: 2条40G+1条10G互联'

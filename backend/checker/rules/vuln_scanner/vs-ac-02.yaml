@@ -1,0 +1,12 @@
+id: VS-AC-02
+standard:
+- 等保2.0三级
+category: 访问控制
+device_type: vuln_scanner
+severity: high
+description: 应修改管理账户为强密码（大小写+特殊符号）
+condition:
+  path: account.strong_password
+  op: eq
+  value: true
+remediation: '修改admin账户密码为强密码，如: Tzx193++skct'

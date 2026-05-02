@@ -1,0 +1,18 @@
+id: WAF-IA-01
+standard:
+- 等保2.0三级
+category: 身份鉴别
+device_type: waf
+severity: high
+description: 应配置三权分立管理员账号，12位复杂密码（密码生成器）
+condition:
+  all:
+  - path: account.three_role_separation
+    op: eq
+    value: true
+  - path: account.password_length
+    op: gte
+    value: 12
+remediation: '1. 创建系统管理员/安全管理员/审计管理员
+
+  2. 使用密码生成器生成12位复杂密码'

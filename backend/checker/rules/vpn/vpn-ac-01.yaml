@@ -1,0 +1,20 @@
+id: VPN-AC-01
+standard:
+- 等保2.0三级
+category: 访问控制
+device_type: vpn
+severity: high
+description: VPN用户密码应符合复杂度要求，使用统一命名规则vpn_XX
+condition:
+  all:
+  - path: user.password_complexity
+    op: eq
+    value: true
+  - path: user.naming_rule
+    op: eq
+    value: vpn_XX
+remediation: '1. 导入交维人员名单
+
+  2. 统一命名vpn_XX
+
+  3. 设置复杂且唯一的密码'

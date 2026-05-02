@@ -1,0 +1,18 @@
+id: FW-IA-02
+standard:
+- 等保2.0三级
+category: 身份鉴别
+device_type: firewall
+severity: high
+description: 应导入正式授权文件并确保授权有效
+condition:
+  path: license.valid
+  op: eq
+  value: true
+remediation: '1. 获取网关ID及硬件信息
+
+  2. 发给厂商申请授权
+
+  3. 导入授权文件
+
+  4. 验证授权状态'

@@ -1,0 +1,18 @@
+id: LA-DS-01
+standard:
+- 等保2.0三级
+category: 设备安全
+device_type: log_audit
+severity: high
+description: 应完成授权激活（H3C License管理平台申请并导入激活文件）
+condition:
+  path: license.activated
+  op: eq
+  value: true
+remediation: '1. 下载主机信息文件
+
+  2. H3C License管理平台 → License激活申请
+
+  3. 上传License文件
+
+  4. 确认激活成功'

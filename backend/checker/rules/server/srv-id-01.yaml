@@ -1,0 +1,14 @@
+id: SRV-ID-01
+standard:
+- 等保2.0三级
+category: 入侵防范
+device_type: server
+severity: high
+description: '应关闭高危端口（Windows: 135/139/445，Linux: 25等）'
+condition:
+  path: ports.high_risk_closed
+  op: eq
+  value: true
+remediation: 'Windows: netstat -an 检查135/139/445
+
+  Linux: ss -tnl 检查，iptables关闭高危端口'

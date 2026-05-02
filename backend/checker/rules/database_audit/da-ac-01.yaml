@@ -1,0 +1,18 @@
+id: DA-AC-01
+standard:
+- 等保2.0三级
+category: 访问控制
+device_type: database_audit
+severity: high
+description: 三个默认管理账户应修改为强密码并限制登录地址
+condition:
+  all:
+  - path: account.all_default_passwords_changed
+    op: eq
+    value: true
+  - path: account.login_ip_restricted
+    op: eq
+    value: true
+remediation: '1. 修改admin/audit/config三个账户为强密码
+
+  2. 限制登录地址仅允许VPN、堡垒机、监控室、紧急地址'

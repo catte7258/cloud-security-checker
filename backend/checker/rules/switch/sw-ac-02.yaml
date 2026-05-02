@@ -1,0 +1,20 @@
+id: SW-AC-02
+standard:
+- 等保2.0三级
+category: 访问控制
+device_type: switch
+severity: high
+description: 交换机端口从前往后用，聚合组号与端口号相对应
+condition:
+  all:
+  - path: port.planning_front_to_back
+    op: eq
+    value: true
+  - path: port.aggregation_group_matches_port
+    op: eq
+    value: true
+remediation: '1. 外网链路交换机端口从前往后用
+
+  2. 聚合组号与端口号保持一致
+
+  3. 服务器连接端口从前往后用'

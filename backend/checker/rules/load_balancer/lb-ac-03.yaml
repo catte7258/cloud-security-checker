@@ -1,0 +1,12 @@
+id: LB-AC-03
+standard:
+- 等保2.0三级
+category: 访问控制
+device_type: load_balancer
+severity: high
+description: 应限制登录地址仅允许堡垒机、应用发布服务器
+condition:
+  path: access_control.login_restricted_to_bastion
+  op: eq
+  value: true
+remediation: 在用户配置中限制允许管理设备的IP地址（仅堡垒机和应用发布服务器）

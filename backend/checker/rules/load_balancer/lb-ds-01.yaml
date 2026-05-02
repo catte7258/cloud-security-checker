@@ -1,0 +1,18 @@
+id: LB-DS-01
+standard:
+- 等保2.0三级
+category: 设备安全
+device_type: load_balancer
+severity: high
+description: 设备应升级至厂商推荐版本7.0.8R7并通过acheck巡检
+condition:
+  all:
+  - path: version.is_recommended
+    op: eq
+    value: true
+  - path: version.pre_deployment_checked
+    op: eq
+    value: true
+remediation: '1. 升级至7.0.8R7
+
+  2. 上线前通过acheck（纪元平台）巡检打包'

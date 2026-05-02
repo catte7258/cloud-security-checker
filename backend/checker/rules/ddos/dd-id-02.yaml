@@ -1,0 +1,12 @@
+id: DD-ID-02
+standard:
+- 等保2.0三级
+category: 入侵防范
+device_type: ddos
+severity: high
+description: 应配置依据带宽的防护参数（100M/500M/1G/1G以上）
+condition:
+  path: defense.bandwidth_params_configured
+  op: eq
+  value: true
+remediation: 配置系统防护参数及按带宽级别的主机防护参数

@@ -1,0 +1,20 @@
+id: SRV-DA-01
+standard:
+- 等保2.0三级
+category: 数据安全
+device_type: server
+severity: mid
+description: 用户配置文件权限正确：passwd/shadow/group/gshadow权限
+condition:
+  all:
+  - path: file_perms.passwd
+    op: eq
+    value: '0644'
+  - path: file_perms.shadow
+    op: eq
+    value: '0400'
+remediation: 'chmod 0644 /etc/passwd /etc/group
+
+  chmod 0400 /etc/shadow /etc/gshadow
+
+  chown root:root /etc/passwd /etc/shadow /etc/group /etc/gshadow'

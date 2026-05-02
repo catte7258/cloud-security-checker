@@ -1,0 +1,18 @@
+id: DB-DA-02
+standard:
+- 等保2.0三级
+category: 数据安全
+device_type: database
+severity: high
+description: MariaDB应关闭外键检查（防止并行回放数据不一致），PostgreSQL从节点开启只读
+condition:
+  any:
+  - path: mariadb.fk_checks_disabled
+    op: eq
+    value: true
+  - path: postgresql.slave_read_only
+    op: eq
+    value: true
+remediation: 'MariaDB: select variables like "wsrep_slave_FK_checks"
+
+  PostgreSQL: 登录从节点模拟数据写入验证只读'

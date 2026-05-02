@@ -1,0 +1,16 @@
+id: DD-ID-03
+standard:
+- 等保2.0三级
+category: 入侵防范
+device_type: ddos
+severity: high
+description: 应配置禁止国外IP访问（GeoIP规则）
+condition:
+  path: defense.geoip_block_enabled
+  op: eq
+  value: true
+remediation: '1. 中新金盾: 主机状态配置公网IP后禁止国外IP
+
+  2. 绿盟: 配置GeoIP规则，源地区中国取反，目标0.0.0.0/0丢弃
+
+  3. H3C: 除中国地址外其他拒绝'

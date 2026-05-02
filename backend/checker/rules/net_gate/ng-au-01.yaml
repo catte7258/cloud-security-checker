@@ -1,0 +1,23 @@
+id: NG-AU-01
+standard:
+- 等保2.0三级
+category: 安全审计
+device_type: net_gate
+severity: high
+description: 应配置SNMP、NTP、日志服务器
+condition:
+  all:
+  - path: snmp.configured
+    op: eq
+    value: true
+  - path: ntp.enabled
+    op: eq
+    value: true
+  - path: log_server.enabled
+    op: eq
+    value: true
+remediation: '1. 集中管理主机IP中填写SNMP主机
+
+  2. 配置NTP
+
+  3. 配置日志服务器'

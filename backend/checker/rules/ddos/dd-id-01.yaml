@@ -1,0 +1,18 @@
+id: DD-ID-01
+standard:
+- 等保2.0三级
+category: 入侵防范
+device_type: ddos
+severity: high
+description: 应配置防御模式为流量控制模式，将云中心公网地址全部添加为防护主机
+condition:
+  all:
+  - path: defense.mode
+    op: eq
+    value: flow_control
+  - path: defense.all_public_ips_added
+    op: eq
+    value: true
+remediation: '1. 选择流量控制模式
+
+  2. 将云中心公网地址全部添加为防护主机'

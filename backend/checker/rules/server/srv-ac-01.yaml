@@ -1,0 +1,12 @@
+id: SRV-AC-01
+standard:
+- 等保2.0三级
+category: 访问控制
+device_type: server
+severity: high
+description: 'Windows: 密码复杂度应至少包含大写字母、小写字母、数字、字符中三类'
+condition:
+  path: password.complexity_enabled
+  op: eq
+  value: true
+remediation: 控制面板 → 管理工具 → 本地安全策略 → 账户策略 → 密码策略 → 密码必须符合复杂性要求 → 启用

@@ -1,0 +1,12 @@
+id: FW-NS-01
+standard:
+- 等保2.0三级
+category: 网络安全
+device_type: firewall
+severity: high
+description: 应配置NTP时间同步服务
+condition:
+  path: ntp.enabled
+  op: eq
+  value: true
+remediation: 在系统配置中开启NTP并配置NTP服务器地址

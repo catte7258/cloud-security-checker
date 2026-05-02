@@ -1,0 +1,25 @@
+id: BAS-AC-03
+standard:
+- 等保2.0三级
+category: 访问控制
+device_type: bastion
+severity: high
+description: 应配置资源权限：添加资源分组、资源账户，按队列登录权限分配资源
+condition:
+  all:
+  - path: resource.group_created
+    op: eq
+    value: true
+  - path: resource.account_added
+    op: eq
+    value: true
+  - path: resource.permission_assigned
+    op: eq
+    value: true
+remediation: '1. 添加资源分组并添加资源
+
+  2. 网络设备SSH管理账户，安全设备WEB管理账户
+
+  3. 按Hardware表权限分配
+
+  4. 绑定用户及资源'
