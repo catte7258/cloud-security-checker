@@ -1,91 +1,105 @@
 <template>
   <div class="dashboard">
-    <h2>仪表盘</h2>
+    <h2 class="page-title">仪表盘</h2>
 
-    <!-- Stats cards -->
     <div class="stats-row" v-if="recentTasks.length">
-      <div class="stat-card">
+      <el-card shadow="hover" :body-style="{ textAlign: 'center', padding: '20px 32px' }">
         <div class="stat-num">{{ recentTasks.length }}</div>
         <div class="stat-label">总检查次数</div>
-      </div>
-      <div class="stat-card">
+      </el-card>
+      <el-card shadow="hover" :body-style="{ textAlign: 'center', padding: '20px 32px' }">
         <div class="stat-num">{{ avgRate }}%</div>
         <div class="stat-label">平均合规率</div>
-      </div>
-      <div class="stat-card clickable" @click="openRisks">
-        <div class="stat-num danger">{{ totalFails }}</div>
+      </el-card>
+      <el-card shadow="hover" :body-style="{ textAlign: 'center', padding: '20px 32px', cursor: 'pointer' }" @click="openRisks">
+        <div class="stat-num" style="color: var(--danger-color)">{{ totalFails }}</div>
         <div class="stat-label">待整改项 →</div>
-      </div>
+      </el-card>
     </div>
-    <p v-else class="empty-hint">暂无检查记录。<router-link to="/check/new">开始第一次检查</router-link></p>
+    <el-empty v-else description="暂无检查记录">
+      <el-button type="primary" @click="$router.push('/check/new')">开始第一次检查</el-button>
+    </el-empty>
 
-    <!-- Recent checks -->
-    <div class="recent-list" v-if="recentTasks.length">
+    <div v-if="recentTasks.length">
       <div class="section-header">
-        <h3>最近检查</h3>
-        <button @click="deleteAllRecent" class="btn-danger-sm">删除全部</button>
+        <h3 style="margin: 24px 0 12px; color: var(--text-primary)">最近检查</h3>
+        <el-button type="danger" plain size="small" @click="deleteAllRecent">删除全部</el-button>
       </div>
-      <table>
-        <thead><tr><th>设备</th><th>合规率</th><th>高危</th><th>时间</th><th>操作</th></tr></thead>
-        <tbody>
-          <tr v-for="t in recentTasks" :key="t.id">
-            <td>{{ t.device_type_display }}<br><small>{{ t.device_name || '-' }}</small></td>
-            <td :class="rateClass(t.compliance_rate)">{{ t.compliance_rate ?? '-' }}%</td>
-            <td><span v-if="t.high_count > 0" class="badge danger">{{ t.high_count }}</span><span v-else>0</span></td>
-            <td>{{ formatTime(t.created_at) }}</td>
-            <td>
-              <router-link :to="`/check/${t.id}`" class="btn-sm">查看</router-link>
-              <button @click="deleteOne(t.id)" class="btn-sm btn-del">删除</button>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+      <el-table :data="recentTasks" stripe row-key="id">
+        <el-table-column label="设备">
+          <template #default="{ row }">
+            {{ row.device_type_display }}<br><small style="color: var(--text-muted)">{{ row.device_name || '-' }}</small>
+          </template>
+        </el-table-column>
+        <el-table-column label="合规率" width="100">
+          <template #default="{ row }">
+            <span :style="{ color: rateColor(row.compliance_rate), fontWeight: 'bold' }">{{ row.compliance_rate ?? '-' }}%</span>
+          </template>
+        </el-table-column>
+        <el-table-column label="高危" width="80">
+          <template #default="{ row }">
+            <el-tag v-if="row.high_count > 0" type="danger" size="small" disable-transitions>{{ row.high_count }}</el-tag>
+            <span v-else>0</span>
+          </template>
+        </el-table-column>
+        <el-table-column label="时间" width="180">
+          <template #default="{ row }">{{ formatTime(row.created_at) }}</template>
+        </el-table-column>
+        <el-table-column label="操作" width="150">
+          <template #default="{ row }">
+            <div class="action-cell">
+              <el-button size="small" type="primary" @click="$router.push(`/check/${row.id}`)">查看</el-button>
+              <el-button size="small" type="danger" plain @click="deleteOne(row.id)">删除</el-button>
+            </div>
+          </template>
+        </el-table-column>
+      </el-table>
     </div>
 
-    <!-- Risks Modal -->
-    <div v-if="showRisks" class="modal-overlay" @click.self="showRisks = false">
-      <div class="modal">
-        <div class="modal-header">
-          <h3>待整改风险项（{{ risks.length }}）</h3>
-          <div class="modal-tabs">
-            <button :class="{ active: riskFilter === 'all' }" @click="riskFilter = 'all'">全部 {{ risks.length }}</button>
-            <button :class="{ active: riskFilter === 'high' }" @click="riskFilter = 'high'">高危 {{ risks.filter(r=>r.severity==='high').length }}</button>
-            <button :class="{ active: riskFilter === 'mid' }" @click="riskFilter = 'mid'">中危 {{ risks.filter(r=>r.severity==='mid').length }}</button>
-          </div>
-          <button @click="showRisks = false" class="modal-close">✕</button>
+    <el-dialog v-model="showRisks" width="800px" top="5vh">
+      <template #header>
+        <div class="risk-dialog-header">
+          <span class="risk-dialog-title">待整改风险项（{{ risks.length }}）</span>
+          <el-radio-group v-model="riskFilter" size="small">
+            <el-radio-button value="all">全部 {{ risks.length }}</el-radio-button>
+            <el-radio-button value="high">高危 {{ risks.filter(r=>r.severity==='high').length }}</el-radio-button>
+            <el-radio-button value="mid">中危 {{ risks.filter(r=>r.severity==='mid').length }}</el-radio-button>
+          </el-radio-group>
         </div>
-        <div class="modal-body">
-          <div v-for="r in filteredRisks" :key="r.id" class="risk-item" :class="r.severity">
-            <div class="risk-header" @click="toggleRisk(r.id)">
-              <span class="sev-tag">{{ r.severity_display }}</span>
-              <span class="rule-id">{{ r.rule_id }}</span>
-              <span class="desc">{{ r.description }}</span>
-              <span class="risk-device">{{ r.task_device }}</span>
-            </div>
-            <div v-if="expandedRisks.has(r.id)" class="risk-detail">
-              <div class="info-row"><strong>实际值:</strong> <code>{{ r.actual_value_display }}</code></div>
-              <div class="info-row"><strong>期望值:</strong> <code>{{ r.expected_value }}</code></div>
-              <div v-if="r.failure_reason" class="reason-block">
-                <div class="reason-title">风险分析</div>
-                <div class="reason-text">{{ r.failure_reason }}</div>
-              </div>
-              <div v-if="r.evidence" class="evidence-block">
-                <div class="evidence-title">配置证据</div>
-                <pre class="evidence-lines">{{ r.evidence }}</pre>
-              </div>
-              <div><strong>整改建议:</strong></div>
-              <pre class="suggestion">{{ r.suggestion }}</pre>
-            </div>
+      </template>
+      <div v-for="r in filteredRisks" :key="r.id" class="risk-item" :class="'risk-' + r.severity" :style="{ marginBottom: '4px', borderRadius: '4px', cursor: 'pointer', background: 'var(--hover-bg)' }" @click="toggleRisk(r.id)">
+        <div class="risk-header" style="padding: 8px 12px; display: flex; align-items: center; gap: 8px; font-size: 13px;">
+          <el-tag :type="sevType(r.severity)" size="small" disable-transitions>{{ r.severity_display }}</el-tag>
+          <span style="font-family: monospace; font-size: 12px; color: var(--text-muted); white-space: nowrap;">{{ r.rule_id }}</span>
+          <span style="flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ r.description }}</span>
+          <span style="font-size: 11px; color: var(--text-muted); white-space: nowrap;">{{ r.task_device }}</span>
+        </div>
+        <div v-if="expandedRisks.has(r.id)" class="risk-detail">
+          <div style="margin: 4px 0;"><strong>实际值:</strong> <code>{{ r.actual_value_display }}</code></div>
+          <div style="margin: 4px 0;"><strong>期望值:</strong> <code>{{ r.expected_value }}</code></div>
+          <el-alert v-if="r.failure_reason" type="warning" :closable="false" show-icon style="margin: 4px 0;">
+            <template #title>
+              <span style="font-size: 12px; font-weight: 600;">风险分析</span>
+            </template>
+            <span style="font-size: 12px;">{{ r.failure_reason }}</span>
+          </el-alert>
+          <div v-if="r.evidence" class="evidence-block">
+            <div class="evidence-title">配置证据</div>
+            <pre class="evidence-lines">{{ r.evidence }}</pre>
           </div>
-          <p v-if="!filteredRisks.length" class="empty-inner">无匹配风险项</p>
+          <div style="margin-top: 4px;"><strong>整改建议:</strong></div>
+          <pre class="suggestion">{{ r.suggestion }}</pre>
         </div>
       </div>
-    </div>
+      <p v-if="!filteredRisks.length" style="text-align: center; color: var(--text-muted); padding: 40px;">无匹配风险项</p>
+    </el-dialog>
   </div>
 </template>
 
 <script>
+import { ElMessageBox } from 'element-plus'
 import { getCheckTasks, getRisks, deleteTask, deleteAllTasks } from '../api'
+
 export default {
   data() {
     return {
@@ -112,7 +126,13 @@ export default {
   },
   methods: {
     formatTime(d) { return new Date(d).toLocaleString('zh-CN') },
-    rateClass(r) { return r == null ? '' : r >= 80 ? 'green' : r >= 60 ? 'yellow' : 'red' },
+    rateColor(r) {
+      if (r == null) return 'var(--text-muted)'
+      if (r >= 80) return 'var(--success-color)'
+      if (r >= 60) return 'var(--warning-color)'
+      return 'var(--danger-color)'
+    },
+    sevType(s) { return s === 'high' ? 'danger' : s === 'mid' ? 'warning' : 'info' },
     toggleRisk(id) {
       this.expandedRisks.has(id) ? this.expandedRisks.delete(id) : this.expandedRisks.add(id)
       this.expandedRisks = new Set(this.expandedRisks)
@@ -134,12 +154,12 @@ export default {
       } catch { this.risks = [] }
     },
     async deleteOne(id) {
-      if (!confirm('确认删除这条检查记录？')) return
+      try { await ElMessageBox.confirm('确认删除这条检查记录？', '确认', { type: 'warning' }) } catch { return }
       await deleteTask(id)
       this.recentTasks = this.recentTasks.filter(t => t.id !== id)
     },
     async deleteAllRecent() {
-      if (!confirm(`确认删除全部 ${this.recentTasks.length} 条记录？`)) return
+      try { await ElMessageBox.confirm(`确认删除全部 ${this.recentTasks.length} 条记录？`, '确认', { type: 'warning' }) } catch { return }
       await deleteAllTasks()
       this.recentTasks = []
     },
@@ -152,65 +172,8 @@ export default {
 </script>
 
 <style scoped>
-.stats-row { display: flex; gap: 16px; margin: 16px 0; }
-.stat-card { background: #fff; padding: 20px 32px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); text-align: center; }
-.stat-card.clickable { cursor: pointer; transition: all 0.2s; }
-.stat-card.clickable:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
-.stat-num { font-size: 32px; font-weight: bold; color: #1a237e; }
-.stat-num.danger { color: #c62828; }
-.stat-label { font-size: 13px; color: #666; margin-top: 4px; }
-
-.section-header { display: flex; align-items: center; justify-content: space-between; margin: 24px 0 12px; }
-.section-header h3 { margin: 0; }
-.btn-danger-sm { background: #fff; color: #c62828; border: 1px solid #c62828; padding: 4px 12px; border-radius: 4px; cursor: pointer; font-size: 12px; }
-.btn-danger-sm:hover { background: #ffebee; }
-
-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
-th, td { padding: 10px 16px; text-align: left; border-bottom: 1px solid #eee; }
-th { background: #f5f5f5; font-size: 13px; }
-small { color: #999; font-size: 12px; }
-.green { color: #2e7d32; font-weight: bold; }
-.yellow { color: #f57f17; font-weight: bold; }
-.red { color: #c62828; font-weight: bold; }
-.badge { background: #c62828; color: #fff; padding: 2px 8px; border-radius: 10px; font-size: 12px; }
-.btn-sm { padding: 4px 10px; border-radius: 4px; font-size: 12px; text-decoration: none; background: #1a237e; color: #fff; border: none; cursor: pointer; }
-.btn-del { background: #fff; color: #c62828; border: 1px solid #c62828; margin-left: 4px; }
-.btn-del:hover { background: #ffebee; }
-.empty-hint { text-align: center; color: #999; padding: 60px 0; }
-
-/* Modal */
-.modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 1000; display: flex; align-items: center; justify-content: center; }
-.modal { background: #fff; border-radius: 12px; width: 90%; max-width: 900px; max-height: 80vh; display: flex; flex-direction: column; box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
-.modal-header { padding: 16px 20px; border-bottom: 1px solid #eee; display: flex; align-items: center; gap: 16px; }
-.modal-header h3 { margin: 0; font-size: 16px; flex-shrink: 0; }
-.modal-tabs { display: flex; gap: 4px; }
-.modal-tabs button { padding: 4px 12px; border: 1px solid #ddd; border-radius: 14px; background: #fff; cursor: pointer; font-size: 12px; }
-.modal-tabs button.active { background: #1a237e; color: #fff; border-color: #1a237e; }
-.modal-close { margin-left: auto; background: none; border: none; font-size: 20px; cursor: pointer; color: #999; }
-.modal-body { padding: 8px 16px 16px; overflow-y: auto; flex: 1; }
-.empty-inner { text-align: center; color: #999; padding: 40px; }
-
-.risk-item { margin-bottom: 4px; border-radius: 4px; border-left: 3px solid; cursor: pointer; background: #fafafa; }
-.risk-item:hover { background: #f5f5f5; }
-.risk-item.high { border-color: #c62828; }
-.risk-item.mid { border-color: #f57f17; }
-.risk-item.low { border-color: #f9a825; }
-.risk-header { padding: 8px 12px; display: flex; align-items: center; gap: 8px; font-size: 13px; }
-.sev-tag { font-size: 10px; padding: 1px 5px; border-radius: 3px; color: #fff; }
-.high .sev-tag { background: #c62828; }
-.mid .sev-tag { background: #f57f17; }
-.low .sev-tag { background: #f9a825; color: #333; }
-.rule-id { font-family: monospace; font-size: 12px; color: #999; white-space: nowrap; }
-.desc { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.risk-device { font-size: 11px; color: #999; white-space: nowrap; }
-.risk-detail { padding: 6px 12px 12px; font-size: 12px; border-top: 1px solid #f0f0f0; }
-.risk-detail code { background: #f5f5f5; padding: 1px 4px; border-radius: 2px; font-size: 11px; }
-.info-row { margin: 4px 0; }
-.reason-block { background: #fff3e0; border: 1px solid #ffb74d; border-radius: 4px; padding: 6px 10px; margin: 4px 0; }
-.reason-title { font-weight: 600; font-size: 11px; color: #e65100; }
-.reason-text { font-size: 12px; color: #bf360c; }
-.evidence-block { margin: 4px 0; }
-.evidence-title { font-weight: 600; font-size: 11px; color: #c62828; }
-.evidence-lines { background: #fff8f8; border: 1px solid #ffcdd2; padding: 6px; border-radius: 3px; font-family: 'Consolas', monospace; font-size: 11px; white-space: pre-wrap; margin: 0; }
-.suggestion { background: #f5f5f5; padding: 8px; border-radius: 3px; white-space: pre-wrap; font-size: 12px; }
+.section-header { display: flex; align-items: center; justify-content: space-between; }
+.evidence-lines { background: rgba(0,0,0,0.15); border: 1px solid var(--evidence-border); padding: 6px; border-radius: 3px; font-family: 'Consolas', monospace; font-size: 11px; white-space: pre-wrap; margin: 0; }
+.suggestion { background: rgba(0,0,0,0.1); padding: 8px; border-radius: 3px; white-space: pre-wrap; font-size: 12px; }
+code { background: rgba(0,0,0,0.1); padding: 1px 4px; border-radius: 2px; font-size: 11px; }
 </style>
