@@ -4,13 +4,13 @@ standard:
 category: 安全审计
 device_type: firewall
 severity: mid
-description: 应配置SNMP团体字为Inspurzabbix，限制源IP为带内地址段
+description: 应配置SNMP团体字为SecureSNMP，限制源IP为带内地址段
 condition:
   all:
   - path: snmp.community
     op: eq
-    value: Inspurzabbix
+    value: SecureSNMP
   - path: snmp.source_ip_restricted
     op: eq
     value: true
-remediation: 配置SNMP团体字为Inspurzabbix，允许访问的源IP限制为带内地址段
+remediation: 配置SNMP团体字为SecureSNMP，允许访问的源IP限制为带内地址段

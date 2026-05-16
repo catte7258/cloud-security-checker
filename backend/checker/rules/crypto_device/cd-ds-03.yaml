@@ -13,7 +13,7 @@ condition:
   - path: account.default_password_changed
     op: eq
     value: true
-remediation: '1. 登录 https://192.168.1.2 (Admin/Admin1234)
+remediation: '1. 登录设备管理地址
 
   2. 修改网络设定 → 保存 → 重启
 

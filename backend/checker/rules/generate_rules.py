@@ -5,7 +5,7 @@
 import os, sys, yaml
 from pathlib import Path
 
-OBSIDIAN_DIR = Path(r"D:/git/my_obsidian/安全基线库")
+OBSIDIAN_DIR = Path("./obsidian_security_baselines")
 RULES_BASE = Path(__file__).parent
 STANDARD = ["等保2.0三级"]
 
@@ -130,12 +130,12 @@ def gen_firewall():
         ]},
         '1. 日志配置中勾选日志服务器\n2. 配置日志服务器地址\n3. 勾选外发安全日志、应用控制日志、流量审计日志、用户认证日志、SSL VPN用户日志')
     rule(dt, '安全审计', 'mid', 2,
-        '应配置SNMP团体字为Inspurzabbix，限制源IP为带内地址段',
+        '应配置SNMP团体字为SecureSNMP，限制源IP为带内地址段',
         {'all': [
-            {'path': 'snmp.community', 'op': 'eq', 'value': 'Inspurzabbix'},
+            {'path': 'snmp.community', 'op': 'eq', 'value': 'SecureSNMP'},
             {'path': 'snmp.source_ip_restricted', 'op': 'eq', 'value': True}
         ]},
-        '配置SNMP团体字为Inspurzabbix，允许访问的源IP限制为带内地址段')
+        '配置SNMP团体字为SecureSNMP，允许访问的源IP限制为带内地址段')
 
     # 入侵防范
     rule(dt, '入侵防范', 'high', 1,
@@ -397,12 +397,12 @@ def gen_vpn():
         ]},
         '1. VPN互联地址配在LAN口\n2. 管理地址配置在DMZ口\n3. 如有万兆光口：通过工具交换eth1和eth7')
     rule(dt, '安全审计', 'high', 1,
-        '应配置SNMP团体字为Inspurzabbix，限制源IP为带内地址段',
+        '应配置SNMP团体字为SecureSNMP，限制源IP为带内地址段',
         {'all': [
-            {'path': 'snmp.community', 'op': 'eq', 'value': 'Inspurzabbix'},
+            {'path': 'snmp.community', 'op': 'eq', 'value': 'SecureSNMP'},
             {'path': 'snmp.source_ip_restricted', 'op': 'eq', 'value': True}
         ]},
-        '配置SNMP团体字为Inspurzabbix，源IP限制为带内地址段')
+        '配置SNMP团体字为SecureSNMP，源IP限制为带内地址段')
     rule(dt, '设备安全', 'mid', 3,
         '设备应升级至厂商推荐版本：7.6.8R2+acheck打补丁',
         {'path': 'version.is_recommended', 'op': 'eq', 'value': True},
@@ -629,13 +629,13 @@ def gen_waf():
         ]},
         '1. 创建系统管理员/安全管理员/审计管理员\n2. 使用密码生成器生成12位复杂密码')
     rule(dt, '安全审计', 'high', 1,
-        '应配置SNMP（Inspurzabbix）、NTP、日志服务器',
+        '应配置SNMP（SecureSNMP）、NTP、日志服务器',
         {'all': [
-            {'path': 'snmp.community', 'op': 'eq', 'value': 'Inspurzabbix'},
+            {'path': 'snmp.community', 'op': 'eq', 'value': 'SecureSNMP'},
             {'path': 'ntp.enabled', 'op': 'eq', 'value': True},
             {'path': 'log_server.enabled', 'op': 'eq', 'value': True}
         ]},
-        '1. 配置SNMP团体字Inspurzabbix，源IP限制带内地址段\n2. 配置NTP（WEB服务会重启）\n3. 配置日志服务器')
+        '1. 配置SNMP团体字SecureSNMP，源IP限制带内地址段\n2. 配置NTP（WEB服务会重启）\n3. 配置日志服务器')
     rule(dt, '设备安全', 'mid', 3,
         '上线前通过acheck巡检并升级至推荐版本，有IPv6业务时开启双栈',
         {'all': [
@@ -698,13 +698,13 @@ def gen_load_balancer():
         {'path': 'account.three_role_separation', 'op': 'eq', 'value': True},
         '在用户管理中添加三元账号（系统管理员/安全管理员/审计管理员）')
     rule(dt, '安全审计', 'high', 1,
-        '应配置SNMP（Inspurzabbix）、NTP、Syslog日志',
+        '应配置SNMP（SecureSNMP）、NTP、Syslog日志',
         {'all': [
-            {'path': 'snmp.community', 'op': 'eq', 'value': 'Inspurzabbix'},
+            {'path': 'snmp.community', 'op': 'eq', 'value': 'SecureSNMP'},
             {'path': 'ntp.enabled', 'op': 'eq', 'value': True},
             {'path': 'syslog.enabled', 'op': 'eq', 'value': True}
         ]},
-        '1. 配置SNMP团体字Inspurzabbix，源IP限制带内地址段\n2. 配置NTP\n3. 配置Syslog并设置日志等级')
+        '1. 配置SNMP团体字SecureSNMP，源IP限制带内地址段\n2. 配置NTP\n3. 配置Syslog并设置日志等级')
 
 # ============================================================
 # 11. 态势感知 (Situational Awareness)
@@ -747,12 +747,12 @@ def gen_situational_awareness():
         ]},
         '1. 修改管理账户为强密码\n2. 限制登录地址')
     rule(dt, '安全审计', 'high', 1,
-        '探针应配置SNMP外发（Inspurzabbix），平台告警限制带内地址访问',
+        '探针应配置SNMP外发（SecureSNMP），平台告警限制带内地址访问',
         {'all': [
             {'path': 'snmp.probe_export_enabled', 'op': 'eq', 'value': True},
             {'path': 'snmp.platform_alarm_restricted', 'op': 'eq', 'value': True}
         ]},
-        '1. 探针配置SNMP外发，团体字Inspurzabbix\n2. 平台告警限制带内地址访问\n3. 平台管理仅限互联地址访问')
+        '1. 探针配置SNMP外发，团体字SecureSNMP\n2. 平台告警限制带内地址访问\n3. 平台管理仅限互联地址访问')
     rule(dt, '安全审计', 'mid', 2,
         '态势感知平台应配置Syslog外发',
         {'path': 'syslog.platform_export_enabled', 'op': 'eq', 'value': True},
@@ -948,7 +948,7 @@ def gen_crypto_device():
             {'path': 'network.ip_configured', 'op': 'eq', 'value': True},
             {'path': 'account.default_password_changed', 'op': 'eq', 'value': True}
         ]},
-        '1. 登录 https://192.168.1.2 (Admin/Admin1234)\n2. 修改网络设定 → 保存 → 重启\n3. 第一时间修改密码为复杂密码')
+        '1. 登录设备管理地址\n2. 修改网络设定 → 保存 → 重启\n3. 第一时间修改密码为复杂密码')
     rule(dt, '安全审计', 'high', 1,
         '应配置NTP时间同步、SNMP监控、Syslog日志外发',
         {'all': [

@@ -43,5 +43,9 @@ rule_suggestions.yaml
 # Backup files from rule optimizer
 *.yaml.bak
 
+# Test reports
+test_report.md
+test_report.xml
+
 # Pytest cache
 .pytest_cache/

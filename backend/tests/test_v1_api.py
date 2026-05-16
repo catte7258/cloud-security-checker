@@ -134,7 +134,7 @@ class TestCheckCreation:
         resp = api.post(url('create'), {
             'device_type': 'firewall', 'device_name': 'Tag-Test',
             'standard': 'unified',
-            'config_text': 'interface eth0\n ntp server 10.1.1.10\n snmp community Inspurzabbix',
+            'config_text': 'interface eth0\n ntp server 10.1.1.10\n snmp community SecureSNMP',
         }, format='json')
         data = resp.json()
         for r in data['mechanical_results']:
@@ -232,7 +232,7 @@ class TestRisks:
 # ============================================================
 @pytest.mark.django_db
 class TestReport:
-    CFG = 'ntp server 10.1.1.10\n snmp community Inspurzabbix\n'
+    CFG = 'ntp server 10.1.1.10\n snmp community SecureSNMP\n'
 
     @pytest.fixture
     def task_id(self, api):

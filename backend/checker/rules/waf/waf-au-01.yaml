@@ -4,19 +4,19 @@ standard:
 category: 安全审计
 device_type: waf
 severity: high
-description: 应配置SNMP（Inspurzabbix）、NTP、日志服务器
+description: 应配置SNMP（SecureSNMP）、NTP、日志服务器
 condition:
   all:
   - path: snmp.community
     op: eq
-    value: Inspurzabbix
+    value: SecureSNMP
   - path: ntp.enabled
     op: eq
     value: true
   - path: log_server.enabled
     op: eq
     value: true
-remediation: '1. 配置SNMP团体字Inspurzabbix，源IP限制带内地址段
+remediation: '1. 配置SNMP团体字SecureSNMP，源IP限制带内地址段
 
   2. 配置NTP（WEB服务会重启）
 
